@@ -1,0 +1,50 @@
+{
+  "plumber": {
+    "min": 800,
+    "max": 5000
+  },
+  "electrician": {
+    "min": 700,
+    "max": 4500
+  },
+  "mechanic": {
+    "min": 1000,
+    "max": 7000
+  },
+  "tutor": {
+    "min": 1500,
+    "max": 6000
+  },
+  "ac-technician": {
+    "min": 1200,
+    "max": 6000
+  },
+  "carpenter": {
+    "min": 1000,
+    "max": 5500
+  },
+  "painter": {
+    "min": 800,
+    "max": 4000
+  },
+  "cleaner": {
+    "min": 500,
+    "max": 3000
+  },
+  "appliance-repair": {
+    "min": 1000,
+    "max": 5000
+  },
+  "pest-control": {
+    "min": 1500,
+    "max": 8000
+  },
+  "cctv-installer": {
+    "min": 2000,
+    "max": 10000
+  },
+  "handyman": {
+    "min": 500,
+    "max": 3000
+  }
+}

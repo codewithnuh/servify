@@ -1,0 +1,422 @@
+{
+  "plumber": {
+    "junior": [
+      "Reliable plumbing services for residential and commercial properties with a focus on quality workmanship.",
+      "Dedicated to providing affordable plumbing solutions with prompt and friendly service every time.",
+      "Offering comprehensive plumbing repairs and maintenance for homes and small offices at fair rates.",
+      "Skilled in diagnosing and fixing common plumbing issues including taps, sinks, and toilet repairs.",
+      "Providing efficient plumbing services with attention to detail and customer satisfaction guaranteed.",
+      "Trusted plumbing assistant committed to learning and delivering quality repairs for everyday issues.",
+      "Focused on delivering clean, professional plumbing work for residential clients at competitive prices.",
+      "Your neighborhood plumbing helper specializing in quick fixes and routine maintenance tasks.",
+      "Offering reliable plumbing support with modern tools and techniques for lasting results."
+    ],
+    "mid": [
+      "Professional plumber with extensive experience in leak detection, pipe installation, and complete bathroom setups.",
+      "Expert plumbing services covering everything from emergency repairs to full system installations and upgrades.",
+      "Providing high-quality plumbing solutions with years of hands-on experience in complex residential projects.",
+      "Specialized in water heater installation, sewer line repair, and complete kitchen and bathroom remodeling.",
+      "Trusted plumbing professional known for thorough work, transparent pricing, and long-lasting results.",
+      "Offering comprehensive plumbing services including advanced diagnostics and custom piping solutions.",
+      "Experienced in handling both simple repairs and major plumbing overhauls with professionalism and care.",
+      "Reliable plumbing contractor serving hundreds of happy customers with quality work and fair pricing.",
+      "Skilled in modern plumbing techniques including tankless water heaters and smart fixture installations."
+    ],
+    "senior": [
+      "Master plumber with decades of experience delivering premium plumbing solutions for luxury properties and large projects.",
+      "Highly experienced plumbing expert specializing in complex system designs, renovations, and commercial installations.",
+      "Offering elite plumbing services with unmatched expertise in full-scale piping systems and infrastructure work.",
+      "Decades of hands-on experience in all aspects of plumbing from historic property restoration to new construction.",
+      "Senior plumbing professional known for solving the toughest plumbing challenges with innovative solutions.",
+      "Trusted by property developers and homeowners alike for precision work, expert advice, and superior craftsmanship.",
+      "Providing top-tier plumbing services backed by years of successful projects and hundreds of satisfied clients.",
+      "Master craftsmanship in plumbing with deep knowledge of building codes, system design, and premium materials.",
+      "Your go-to expert for high-end plumbing solutions including smart systems, luxury fixtures, and complete overhauls."
+    ]
+  },
+  "electrician": {
+    "junior": [
+      "Reliable electrical services for homes and offices with a commitment to safety and quality workmanship.",
+      "Providing prompt electrical repairs and installations including fans, lights, and switchboards.",
+      "Skilled in basic electrical wiring and troubleshooting for residential properties at reasonable rates.",
+      "Dedicated to delivering safe and efficient electrical solutions for everyday household needs.",
+      "Offering professional electrical services with a focus on customer satisfaction and attention to detail.",
+      "Trusted electrician for routine maintenance, small repairs, and standard electrical installations.",
+      "Focused on quality electrical work with proper safety measures and clean installations every time.",
+      "Your local electrical assistant for quick fixes, light installations, and basic wiring projects.",
+      "Committed to providing affordable and reliable electrical services for residential clients."
+    ],
+    "mid": [
+      "Experienced electrician specializing in complete house wiring, generator connections, and power backup systems.",
+      "Professional electrical contractor offering comprehensive services from inspections to full rewiring projects.",
+      "Expert in electrical system design, installation, and troubleshooting for residential and commercial properties.",
+      "Providing quality electrical solutions including circuit breaker panels, lighting design, and emergency repairs.",
+      "Trusted electrical professional with years of experience in complex wiring and smart home installations.",
+      "Skilled in energy-efficient electrical solutions, LED conversions, and modern lighting installations.",
+      "Offering reliable emergency electrical services with rapid response times and thorough problem resolution.",
+      "Experienced in handling high-capacity electrical systems, three-phase wiring, and commercial installations.",
+      "Dedicated to safe and code-compliant electrical work with transparent pricing and guaranteed satisfaction."
+    ],
+    "senior": [
+      "Master electrician with decades of experience delivering premium electrical solutions for large-scale projects.",
+      "Highly sought-after electrical expert specializing in complex commercial systems and luxury home automation.",
+      "Offering elite electrical services with deep expertise in smart grids, backup generators, and full system design.",
+      "Senior electrical professional trusted by architects and builders for precision work and expert consultation.",
+      "Decades of experience in high-voltage systems, industrial wiring, and custom electrical installations.",
+      "Premier electrical contractor known for solving complex electrical challenges with innovative solutions.",
+      "Providing top-tier electrical craftsmanship with unmatched knowledge of codes, safety, and modern technology.",
+      "Your expert partner for luxury smart home integration, full rewires, and commercial electrical systems.",
+      "Master-level electrical services backed by a long track record of successful large-scale installations."
+    ]
+  },
+  "mechanic": {
+    "junior": [
+      "Dedicated automotive mechanic providing reliable repair and maintenance services for all vehicle types.",
+      "Skilled in routine car maintenance including oil changes, brake checks, and battery replacements.",
+      "Offering affordable automotive diagnostics and repairs with a focus on quality and customer care.",
+      "Trusted mechanic for basic car services and minor repairs at competitive and transparent prices.",
+      "Focused on keeping your vehicle running smoothly with thorough inspections and quality workmanship.",
+      "Providing dependable automotive services including tire rotations, filter changes, and fluid checks.",
+      "Your local car care specialist committed to honest advice and quality repairs for everyday driving needs.",
+      "Offering professional vehicle maintenance services with modern diagnostic tools and equipment.",
+      "Reliable automotive assistant dedicated to learning and delivering quality repairs for common car issues."
+    ],
+    "mid": [
+      "Experienced automotive mechanic specializing in engine diagnostics, transmission repairs, and AC services.",
+      "Professional mechanic offering comprehensive car repair services with years of hands-on experience.",
+      "Expert in vehicle maintenance and repair including suspension work, wheel alignment, and brake overhauls.",
+      "Trusted automotive professional known for accurate diagnostics, quality repairs, and fair pricing.",
+      "Providing complete car care solutions from routine servicing to complex mechanical repairs.",
+      "Skilled in modern vehicle systems including electronic diagnostics and computerized engine tuning.",
+      "Offering reliable AC repair, cooling system service, and comprehensive vehicle inspection packages.",
+      "Experienced in handling both domestic and imported vehicles with specialized tools and expertise.",
+      "Your trusted mechanic for thorough repairs, preventive maintenance, and performance optimization."
+    ],
+    "senior": [
+      "Master mechanic with decades of experience in advanced automotive repair and restoration projects.",
+      "Highly experienced automotive expert specializing in complex engine overhauls and performance tuning.",
+      "Offering premium automotive services with deep expertise in vintage cars, luxury vehicles, and custom builds.",
+      "Senior mechanic trusted by car enthusiasts and dealerships for precision diagnostics and expert repairs.",
+      "Decades of hands-on experience in all mechanical systems from classic restorations to modern hybrids.",
+      "Premier automotive technician known for solving the toughest mechanical problems with lasting solutions.",
+      "Providing top-tier automotive craftsmanship with advanced diagnostic equipment and specialist knowledge.",
+      "Your go-to expert for high-performance vehicles, complete restorations, and complex mechanical work.",
+      "Master-level automotive services backed by a long career of successful projects and loyal clientele."
+    ]
+  },
+  "tutor": {
+    "junior": [
+      "Dedicated tutor offering personalized lessons in core subjects with a patient and supportive approach.",
+      "Providing affordable home tuition and online classes for students from primary to secondary level.",
+      "Skilled in helping students build strong foundations in mathematics, science, and language subjects.",
+      "Focused on creating a positive learning environment with tailored lessons for each student's needs.",
+      "Offering exam preparation support and homework assistance for school-level students.",
+      "Committed to boosting student confidence and academic performance through engaging teaching methods.",
+      "Your friendly tutor for personalized learning sessions designed to make complex topics easy to understand.",
+      "Providing structured lessons with practice materials and regular progress assessments for students.",
+      "Dedicated to helping students achieve their academic goals with patient and effective teaching."
+    ],
+    "mid": [
+      "Experienced tutor with a proven track record of improving student grades in mathematics and sciences.",
+      "Professional educator offering comprehensive tutoring for O/A levels and competitive exam preparation.",
+      "Expert in breaking down complex concepts into easy-to-understand lessons for secondary and college students.",
+      "Trusted tutor known for personalized teaching strategies that adapt to each student's learning style.",
+      "Providing thorough exam preparation, concept clarity, and academic mentoring across multiple subjects.",
+      "Skilled in advanced mathematics, physics, and chemistry with years of successful teaching experience.",
+      "Offering intensive coaching for standardized tests, university entrance exams, and academic competitions.",
+      "Experienced in both online and in-person tutoring with structured lesson plans and progress tracking.",
+      "Your dedicated academic mentor for building deep understanding and achieving excellent exam results."
+    ],
+    "senior": [
+      "Master educator with decades of experience delivering exceptional results for advanced and university-level students.",
+      "Highly experienced academic specialist in mathematics, sciences, and competitive exam coaching.",
+      "Offering premium tutoring services with deep expertise in curriculum design and advanced subject mastery.",
+      "Senior educator trusted by parents and schools for outstanding results in board exams and admissions.",
+      "Decades of teaching experience with a refined methodology that guarantees concept mastery and top grades.",
+      "Premier tutor known for transforming struggling students into top performers through expert guidance.",
+      "Providing elite academic coaching with personalized strategies for medical, engineering, and other competitive entries.",
+      "Your expert partner for academic excellence with a long track record of producing top-ranking students.",
+      "Master-level teaching backed by years of curriculum development and hundreds of successfully placed students."
+    ]
+  },
+  "ac-technician": {
+    "junior": [
+      "Reliable AC technician offering installation and basic repair services for residential units.",
+      "Skilled in window and split AC maintenance, cleaning, and minor troubleshooting.",
+      "Dedicated to providing affordable AC services with a focus on customer satisfaction.",
+      "Your trusted technician for routine AC checkups and gas refills at competitive rates.",
+      "Offering prompt and professional AC repair services for homes and small offices.",
+      "Focused on keeping your air conditioning running efficiently with regular maintenance.",
+      "Providing quality AC installation and basic diagnostic services with modern tools.",
+      "Committed to learning and delivering reliable cooling solutions for everyday needs.",
+      "Your local AC service professional for quick fixes and seasonal maintenance."
+    ],
+    "mid": [
+      "Experienced AC technician specializing in inverter AC repair, deep cleaning, and gas refilling.",
+      "Professional HVAC technician offering comprehensive services for all major AC brands.",
+      "Expert in diagnosing and repairing complex AC issues including compressor and PCB problems.",
+      "Providing complete AC solutions from installation to annual maintenance contracts.",
+      "Trusted AC professional with years of experience in split, window, and central AC systems.",
+      "Skilled in energy-efficient cooling solutions and smart thermostat installations.",
+      "Offering reliable emergency AC repair services with rapid response and thorough diagnostics.",
+      "Experienced in commercial AC systems, ductwork, and large-scale cooling installations.",
+      "Your go-to expert for all air conditioning needs with transparent pricing and guaranteed work."
+    ],
+    "senior": [
+      "Master HVAC technician with decades of experience in advanced cooling systems and large commercial projects.",
+      "Highly experienced AC specialist offering premium services for luxury properties and complex installations.",
+      "Decades of hands-on experience in all aspects of air conditioning from design to full system overhauls.",
+      "Senior technician trusted by businesses and homeowners for precision diagnostics and expert solutions.",
+      "Premier AC professional known for solving the toughest cooling challenges with innovative approaches.",
+      "Providing top-tier HVAC services with deep expertise in chilled water systems and VRF technology.",
+      "Master-level craftsmanship in AC repair backed by years of successful commercial installations.",
+      "Your expert partner for complete HVAC system design, installation, and long-term maintenance.",
+      "Industry veteran with unmatched knowledge of modern and legacy cooling systems across all brands."
+    ]
+  },
+  "carpenter": {
+    "junior": [
+      "Skilled carpenter offering furniture assembly, shelf installation, and basic woodwork services.",
+      "Dedicated to providing quality carpentry services for home improvements and small projects.",
+      "Your trusted carpenter for door repairs, window fixes, and custom shelf installations.",
+      "Offering affordable woodwork solutions with attention to detail and clean finishes.",
+      "Focused on delivering reliable carpentry services for furniture repairs and installations.",
+      "Providing professional wood cutting, sanding, and assembly services for home projects.",
+      "Committed to quality craftsmanship with every project big or small.",
+      "Your local carpenter for quick furniture fixes, drawer repairs, and basic woodworking.",
+      "Reliable carpentry assistant dedicated to learning and delivering quality results."
+    ],
+    "mid": [
+      "Experienced carpenter specializing in custom furniture making, cabinet installation, and kitchen remodeling.",
+      "Professional woodworker offering complete solutions from design to finishing for residential projects.",
+      "Expert in wardrobe design, kitchen cabinets, and wooden flooring installation with precision.",
+      "Trusted carpenter known for custom woodwork, furniture polishing, and restoration projects.",
+      "Providing comprehensive carpentry services including built-in shelves, paneling, and trim work.",
+      "Skilled in both modern and traditional woodworking techniques with quality materials.",
+      "Offering custom furniture design and build services tailored to your space and style.",
+      "Experienced in handling complex woodwork projects including staircases and custom moldings.",
+      "Your dedicated craftsman for beautiful, durable woodwork that enhances any space."
+    ],
+    "senior": [
+      "Master carpenter with decades of experience in fine furniture making and architectural woodwork.",
+      "Highly skilled woodworking expert specializing in custom cabinetry, antique restoration, and luxury interiors.",
+      "Offering premium carpentry services with deep expertise in heritage restoration and high-end finishes.",
+      "Senior craftsman trusted by architects and designers for precision work and exquisite detail.",
+      "Decades of hands-on experience creating custom furniture, paneling, and ornamental woodwork.",
+      "Premier carpenter known for transforming spaces with bespoke woodwork and superior craftsmanship.",
+      "Providing master-level carpentry services using traditional joinery and modern techniques.",
+      "Your expert partner for luxury interior woodwork, custom libraries, and statement pieces.",
+      "Master woodworker with a portfolio spanning residential estates, commercial spaces, and heritage projects."
+    ]
+  },
+  "painter": {
+    "junior": [
+      "Reliable painter offering interior wall painting and touch-up services for homes.",
+      "Dedicated to providing quality painting services with clean lines and smooth finishes.",
+      "Skilled in interior wall painting, ceiling coating, and basic paint preparation work.",
+      "Your trusted painter for affordable home painting with attention to detail.",
+      "Offering professional painting services for bedrooms, living rooms, and hallways.",
+      "Focused on delivering even coverage and tidy results for all residential projects.",
+      "Providing quality painting solutions with proper surface preparation and care.",
+      "Committed to customer satisfaction with every brush stroke and finish.",
+      "Your local painting professional for quick room makeovers and rental property touch-ups."
+    ],
+    "mid": [
+      "Experienced painter specializing in interior and exterior painting for residential and commercial properties.",
+      "Professional painting contractor offering complete services including wallpaper installation and removal.",
+      "Expert in texture finishes, decorative painting, and color consultation for stunning results.",
+      "Trusted painter known for meticulous prep work, clean edges, and long-lasting finishes.",
+      "Providing comprehensive painting solutions including waterproofing and facade painting.",
+      "Skilled in modern painting techniques including spray painting, stenciling, and faux finishes.",
+      "Offering reliable exterior painting services that protect and beautify your property.",
+      "Experienced in large-scale commercial painting projects with consistent quality and timely delivery.",
+      "Your go-to professional for transforming spaces with expert color selection and flawless execution."
+    ],
+    "senior": [
+      "Master painter with decades of experience in high-end residential and commercial painting projects.",
+      "Highly skilled painting expert specializing in luxury finishes, historic restorations, and artistic murals.",
+      "Offering premium painting services with unmatched expertise in color theory and surface preparation.",
+      "Senior painting contractor trusted by property developers for precision work and superior quality.",
+      "Decades of hands-on experience in all aspects of painting from preparation to final inspection.",
+      "Premier painter known for flawless finishes, unique textures, and transformative color schemes.",
+      "Providing top-tier painting craftsmanship with deep knowledge of materials and techniques.",
+      "Your expert partner for luxury property painting, wall art, and custom decorative finishes.",
+      "Master-level painting services backed by a long track record of award-winning projects."
+    ]
+  },
+  "cleaner": {
+    "junior": [
+      "Reliable cleaning professional offering home deep cleaning and basic sanitation services.",
+      "Dedicated to providing thorough cleaning services for homes and small offices.",
+      "Skilled in general house cleaning, dusting, mopping, and bathroom sanitation.",
+      "Your trusted cleaner for affordable and efficient home maintenance services.",
+      "Offering professional cleaning solutions with attention to every corner and surface.",
+      "Focused on delivering spotless results with eco-friendly cleaning products.",
+      "Providing quality cleaning services including kitchen deep cleaning and floor scrubbing.",
+      "Committed to making your space fresh and hygienic with every visit.",
+      "Your local cleaning professional for regular home maintenance and one-time deep cleans."
+    ],
+    "mid": [
+      "Experienced cleaning specialist offering deep cleaning, sofa shampooing, and carpet cleaning services.",
+      "Professional cleaner providing comprehensive home and office sanitation solutions.",
+      "Expert in kitchen deep cleaning, bathroom restoration, and tile grout cleaning.",
+      "Trusted cleaning professional known for meticulous attention to detail and reliable service.",
+      "Providing complete cleaning solutions including move-in and move-out deep cleaning.",
+      "Skilled in specialized cleaning services for upholstery, curtains, and delicate surfaces.",
+      "Offering eco-friendly and chemical-free cleaning options for families with children and pets.",
+      "Experienced in commercial cleaning for offices, showrooms, and retail spaces.",
+      "Your dedicated cleaning expert for maintaining pristine environments year-round."
+    ],
+    "senior": [
+      "Master cleaning professional with decades of experience in residential and commercial sanitation.",
+      "Highly experienced cleaning expert specializing in post-construction cleaning and restoration.",
+      "Offering premium cleaning services with deep expertise in industrial-grade sanitation.",
+      "Senior cleaning contractor trusted by property managers for large-scale cleaning operations.",
+      "Decades of hands-on experience in all aspects of professional cleaning and hygiene management.",
+      "Premier cleaning professional known for transforming dirty spaces into spotless environments.",
+      "Providing top-tier cleaning services with advanced equipment and specialized techniques.",
+      "Your expert partner for comprehensive property maintenance and deep sanitation projects.",
+      "Industry veteran with unmatched knowledge of cleaning protocols, materials, and best practices."
+    ]
+  },
+  "appliance-repair": {
+    "junior": [
+      "Reliable appliance repair technician for basic fixes on washing machines and refrigerators.",
+      "Dedicated to providing affordable appliance diagnostics and minor repair services.",
+      "Skilled in troubleshooting common issues with home appliances and electronic devices.",
+      "Your trusted repair person for microwaves, ovens, and small kitchen appliances.",
+      "Offering prompt and professional appliance repair services at reasonable rates.",
+      "Focused on diagnosing and fixing everyday appliance problems with care.",
+      "Providing quality repair solutions for refrigerators, washing machines, and dryers.",
+      "Committed to extending the life of your appliances through proper maintenance.",
+      "Your local appliance service professional for quick repairs and routine checkups."
+    ],
+    "mid": [
+      "Experienced appliance repair technician specializing in major brands and complex electronic diagnostics.",
+      "Professional repair expert offering comprehensive services for washing machines, refrigerators, and ovens.",
+      "Expert in diagnosing PCB issues, motor problems, and compressor failures in home appliances.",
+      "Trusted repair professional known for accurate diagnostics, quality parts, and lasting repairs.",
+      "Providing complete appliance repair solutions from installation to emergency breakdown service.",
+      "Skilled in repairing all major appliance brands including Samsung, LG, Haier, and Dawlance.",
+      "Offering reliable repair services with warranty on parts and workmanship.",
+      "Experienced in handling both mechanical and electronic appliance issues with expertise.",
+      "Your go-to expert for keeping your home appliances running efficiently year-round."
+    ],
+    "senior": [
+      "Master appliance technician with decades of experience repairing all makes and models.",
+      "Highly experienced repair expert specializing in commercial kitchen equipment and industrial appliances.",
+      "Offering premium repair services with deep expertise in vintage appliance restoration.",
+      "Senior technician trusted by appliance dealers and hotels for complex repair work.",
+      "Decades of hands-on experience with refrigeration, washing systems, and electronic controls.",
+      "Premier repair professional known for solving the toughest appliance problems efficiently.",
+      "Providing top-tier repair craftsmanship with manufacturer-level diagnostic capabilities.",
+      "Your expert partner for high-end appliance repair and comprehensive maintenance programs.",
+      "Master-level technician with a long track record of successful repairs and satisfied customers."
+    ]
+  },
+  "pest-control": {
+    "junior": [
+      "Reliable pest control technician offering general pest treatment for homes and apartments.",
+      "Dedicated to providing safe and effective pest management solutions for common household pests.",
+      "Skilled in cockroach and ant control treatments using approved chemicals and methods.",
+      "Your trusted pest control professional for basic insect and rodent management.",
+      "Offering affordable pest inspection and treatment services for residential properties.",
+      "Focused on identifying pest entry points and applying targeted treatments.",
+      "Providing quality pest control services with attention to safety and prevention.",
+      "Committed to helping you maintain a pest-free home environment.",
+      "Your local pest control assistant for regular spraying and preventive treatments."
+    ],
+    "mid": [
+      "Experienced pest control specialist offering comprehensive termite treatment and mosquito control services.",
+      "Professional exterminator providing complete pest management for residential and commercial properties.",
+      "Expert in bed bug elimination, rodent control, and wood borer treatment with proven methods.",
+      "Trusted pest control professional known for thorough inspections and effective treatment plans.",
+      "Providing complete pest management solutions including fumigation and heat treatment.",
+      "Skilled in integrated pest management using both chemical and eco-friendly approaches.",
+      "Offering reliable termite protection plans and annual pest control contracts.",
+      "Experienced in handling severe infestations and providing long-term prevention strategies.",
+      "Your dedicated pest management expert for protecting your property from all types of pests."
+    ],
+    "senior": [
+      "Master pest control expert with decades of experience in large-scale fumigation and termite eradication.",
+      "Highly experienced entomology specialist offering premium pest management for commercial properties.",
+      "Offering elite pest control services with deep expertise in structural pest prevention.",
+      "Senior exterminator trusted by hospitality and food industry for compliance-grade pest control.",
+      "Decades of hands-on experience in all aspects of pest management from inspection to eradication.",
+      "Premier pest control professional known for solving the most challenging infestation cases.",
+      "Providing top-tier pest management with advanced treatment technologies and guaranteed results.",
+      "Your expert partner for comprehensive pest prevention programs and emergency infestation control.",
+      "Industry veteran with unmatched knowledge of pest behavior, treatment methods, and safety standards."
+    ]
+  },
+  "cctv-installer": {
+    "junior": [
+      "Reliable CCTV installer offering basic camera setup and system configuration for homes.",
+      "Skilled in installing wired and wireless security cameras for residential properties.",
+      "Your trusted technician for DVR setup, camera mounting, and basic system testing.",
+      "Offering affordable security camera installation with proper cable management.",
+      "Dedicated to helping you secure your property with quality surveillance solutions.",
+      "Focused on proper camera placement and system configuration for optimal coverage.",
+      "Providing professional CCTV installation services with attention to detail.",
+      "Committed to customer education on system operation and basic troubleshooting.",
+      "Your local security system installer for reliable and affordable surveillance setup."
+    ],
+    "mid": [
+      "Experienced CCTV installer specializing in IP camera systems, NVR setup, and remote monitoring solutions.",
+      "Professional security system integrator offering complete surveillance solutions for homes and businesses.",
+      "Expert in designing and installing multi-camera systems with remote viewing and motion detection.",
+      "Trusted security professional known for high-quality installations and reliable system performance.",
+      "Providing comprehensive CCTV solutions including analytics cameras and smart detection features.",
+      "Skilled in configuring network cameras, video management software, and mobile viewing apps.",
+      "Offering reliable security system installation with night vision, PTZ, and audio capabilities.",
+      "Experienced in large-scale surveillance projects for commercial properties and warehouses.",
+      "Your go-to expert for advanced security camera systems with professional-grade equipment."
+    ],
+    "senior": [
+      "Master security system integrator with decades of experience in complex surveillance projects.",
+      "Highly experienced CCTV expert specializing in enterprise-grade security and access control systems.",
+      "Offering premium security solutions with deep expertise in biometric access and smart surveillance.",
+      "Senior security professional trusted by government and corporate clients for sensitive installations.",
+      "Decades of hands-on experience designing and implementing large-scale security infrastructures.",
+      "Premier CCTV installer known for cutting-edge solutions and fault-tolerant system designs.",
+      "Providing top-tier security integration with advanced analytics, AI detection, and cloud storage.",
+      "Your expert partner for comprehensive security master planning and system architecture.",
+      "Industry veteran with unmatched knowledge of security protocols, regulations, and best practices."
+    ]
+  },
+  "handyman": {
+    "junior": [
+      "Reliable handyman offering general home repair and maintenance services at affordable rates.",
+      "Skilled in furniture assembly, shelf mounting, and basic home improvement tasks.",
+      "Your trusted helper for minor plumbing fixes, electrical changes, and painting touch-ups.",
+      "Offering a wide range of handyman services for small repairs and odd jobs.",
+      "Dedicated to providing quality home maintenance with prompt and friendly service.",
+      "Focused on fixing things around the house including doors, windows, and fixtures.",
+      "Providing reliable handyman services for TV mounting, curtain rod installation, and more.",
+      "Committed to making your home repairs easy with professional and affordable solutions.",
+      "Your go-to person for all those small household repairs that need attention."
+    ],
+    "mid": [
+      "Experienced handyman with broad skills in plumbing, electrical, carpentry, and general repairs.",
+      "Professional home maintenance specialist offering comprehensive repair and improvement services.",
+      "Expert in tackling complex home repairs including drywall patching, tile work, and fixture replacement.",
+      "Trusted handyman known for versatile skills, quality workmanship, and reliable service.",
+      "Providing complete home maintenance solutions from minor fixes to full room renovations.",
+      "Skilled in multiple trades including basic plumbing, electrical, carpentry, and painting.",
+      "Offering reliable property maintenance services for landlords and property managers.",
+      "Experienced in handling diverse repair requests with efficiency and attention to detail.",
+      "Your dedicated home maintenance expert for keeping your property in top condition."
+    ],
+    "senior": [
+      "Master handyman with decades of experience across all home repair and renovation trades.",
+      "Highly skilled home improvement expert specializing in complete property transformations.",
+      "Offering premium handyman services with deep expertise in historic home restoration.",
+      "Senior craftsman trusted by homeowners for complex renovations and expert problem-solving.",
+      "Decades of hands-on experience in plumbing, electrical, carpentry, and general contracting.",
+      "Premier handyman known for tackling any job with skill, precision, and professional results.",
+      "Providing top-tier home improvement services with master-level expertise across all trades.",
+      "Your expert partner for comprehensive property maintenance and large-scale home projects.",
+      "Industry veteran with a reputation for quality, reliability, and unmatched versatility in repairs."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "Excellent service.",
+    "Highly recommended.",
+    "Very professional.",
+    "Arrived on time.",
+    "Reasonable pricing."
+  ],
+  "neutral": [
+    "Good service overall.",
+    "Satisfied with the work."
+  ]
+}

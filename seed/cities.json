@@ -1,0 +1,26 @@
+[
+  {
+    "id": "aa68d0d7-a5ac-4d7a-9b73-0cf74e37c53c",
+    "name": "Lahore",
+    "slug": "lahore",
+    "province": "Punjab",
+    "latitude": 31.5204,
+    "longitude": 74.3587
+  },
+  {
+    "id": "d13a07f8-18d4-40c1-9b69-f00245f8b720",
+    "name": "Karachi",
+    "slug": "karachi",
+    "province": "Sindh",
+    "latitude": 24.8607,
+    "longitude": 67.0011
+  },
+  {
+    "id": "38da7ecb-ea47-414a-bbda-0c20cfc6649f",
+    "name": "Islamabad",
+    "slug": "islamabad",
+    "province": "Islamabad Capital Territory",
+    "latitude": 33.6844,
+    "longitude": 73.0479
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9",
+    "name": "Plumber",
+    "slug": "plumber",
+    "icon": "wrench"
+  },
+  {
+    "id": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067",
+    "name": "Electrician",
+    "slug": "electrician",
+    "icon": "zap"
+  },
+  {
+    "id": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5",
+    "name": "Mechanic",
+    "slug": "mechanic",
+    "icon": "car"
+  },
+  {
+    "id": "f8a8a554-a641-4dda-a69d-d5006d054110",
+    "name": "Tutor",
+    "slug": "tutor",
+    "icon": "graduation-cap"
+  },
+  {
+    "id": "93c70547-a037-4ae1-847a-194aa6c85fd0",
+    "name": "Cleaner",
+    "slug": "cleaner",
+    "icon": "sparkles"
+  },
+  {
+    "id": "ade2655a-075c-49b1-adf3-e0ac95994844",
+    "name": "Painter",
+    "slug": "painter",
+    "icon": "paintbrush"
+  },
+  {
+    "id": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6",
+    "name": "Carpenter",
+    "slug": "carpenter",
+    "icon": "hammer"
+  },
+  {
+    "id": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4",
+    "name": "AC Technician",
+    "slug": "ac-technician",
+    "icon": "snowflake"
+  },
+  {
+    "id": "9f94d739-3a95-46d2-97b3-f58aaf513773",
+    "name": "Appliance Repair",
+    "slug": "appliance-repair",
+    "icon": "tool"
+  },
+  {
+    "id": "c544480c-1e7b-4e8a-a051-ee461c2844c6",
+    "name": "Pest Control",
+    "slug": "pest-control",
+    "icon": "bug"
+  },
+  {
+    "id": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8",
+    "name": "CCTV Installer",
+    "slug": "cctv-installer",
+    "icon": "camera"
+  },
+  {
+    "id": "f82ded6b-41e8-419f-a4ba-04bb81bb5848",
+    "name": "Handyman",
+    "slug": "handyman",
+    "icon": "toolbox"
+  }
+]

@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum PricingType {
+  flat
+  hourly
+  estimate
+}
+
+enum DayOfWeek {
+  monday
+  tuesday
+  wednesday
+  thursday
+  friday
+  saturday
+  sunday
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  in_progress
+  completed
+  cancelled
+  refunded
+}
+
+enum Language {
+  Urdu
+  English
+  Punjabi
+  Sindhi
+  Pashto
+  Saraiki
+  Balochi
+  Hindko
+  Brahvi
+}
+
+// ==========================================
+// MODELS
+// ==========================================
+
+model Category {
+  id   String  @id @default(cuid())
+  name String  @unique
+  slug String  @unique
+  icon String?
+
+  providers Provider[]
+  services  Service[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model City {
+  id        String @id @default(cuid())
+  name      String
+  slug      String @unique
+  province  String
+  latitude  Float
+  longitude Float
+
+  areas Area[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Area {
+  id        String   @id @default(cuid())
+  cityId    String
+  name      String
+  slug      String   @unique
+  latitude  Float
+  longitude Float
+  radiusKm  Float?
+  premium   Boolean  @default(false)
+  roads     String[]
+
+  city      City       @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  providers Provider[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([cityId])
+}
+
+model Provider {
+  id           String @id @default(uuid())
+  businessName String
+  slug         String @unique
+  categoryId   String
+  areaId       String
+
+  latitude  Float
+  longitude Float
+
+  description     String
+  yearsExperience Int
+  verified        Boolean @default(false)
+  featured        Boolean @default(false)
+
+  price       Int
+  pricingType PricingType @default(flat)
+
+  rating        Float  @default(0)
+  reviewCount   Int    @default(0)
+  completedJobs Int    @default(0)
+  responseTime  String
+  responseRate  Int    @default(0)
+
+  phone    String @unique
+  whatsapp String
+  address  String
+  image    String
+
+  emergencyService      Boolean    @default(false)
+  joinedAt              DateTime
+  lastActiveAt          DateTime
+  languages             Language[]
+  acceptsOnlinePayments Boolean    @default(false)
+  warranty              Boolean    @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  area     Area     @relation(fields: [areaId], references: [id], onDelete: Restrict)
+
+  services      ProviderService[]
+  workingHours  WorkingHour[]
+  reviews       Review[]
+  galleryImages GalleryImage[]
+  bookings      Booking[]
+  favorites     Favorite[]
+
+  @@index([categoryId])
+  @@index([areaId])
+  @@index([verified])
+  @@index([featured])
+  @@index([rating])
+}
+
+model Service {
+  id         String @id @default(uuid())
+  name       String
+  categoryId String
+
+  category  Category          @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  providers ProviderService[]
+
+  @@index([categoryId])
+}
+
+model ProviderService {
+  providerId String
+  serviceId  String
+
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  service  Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([providerId, serviceId])
+  @@index([serviceId])
+}
+
+model WorkingHour {
+  id          String    @id @default(uuid())
+  providerId  String
+  dayOfWeek   DayOfWeek
+  openTime    String
+  closeTime   String
+  isAvailable Boolean   @default(true)
+
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId])
+}
+
+model User {
+  id        String  @id @default(uuid())
+  name      String
+  email     String  @unique
+  phone     String? @unique
+  avatarUrl String?
+
+  reviews   Review[]
+  bookings  Booking[]
+  favorites Favorite[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  providerId String
+  userId     String?
+  userName   String?
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([providerId])
+  @@index([userId])
+}
+
+model GalleryImage {
+  id         String   @id @default(uuid())
+  providerId String
+  url        String
+  isPrimary  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId])
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  providerId  String
+  userId      String?
+  userName    String
+  userPhone   String?
+  serviceName String?
+  status      BookingStatus @default(pending)
+  scheduledAt DateTime
+  price       Int
+  address     String
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([providerId])
+  @@index([userId])
+  @@index([status])
+}
+
+model Favorite {
+  userId     String
+  providerId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, providerId])
+  @@index([providerId])
+}

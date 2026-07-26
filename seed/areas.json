@@ -1,0 +1,64 @@
+[
+  {
+    "id": "fc64ddb6-c1dc-486d-a0d9-472a9bd3dbea",
+    "cityId": "aa68d0d7-a5ac-4d7a-9b73-0cf74e37c53c",
+    "name": "DHA",
+    "slug": "dha",
+    "originalId": "dha-lahore",
+    "latitude": 31.4697,
+    "longitude": 74.385,
+    "radiusKm": 2,
+    "premium": true,
+    "roads": [
+      "Defence Boulevard",
+      "Y Block Commercial",
+      "Z Block Market Road",
+      "Phase 6 Main Boulevard",
+      "Phase 3 Avenue",
+      "K Block Service Road",
+      "CCA Road",
+      "Shahrah-e-Jinnah"
+    ]
+  },
+  {
+    "id": "25bb56d8-99a5-4b14-ac25-172f99d808d0",
+    "cityId": "aa68d0d7-a5ac-4d7a-9b73-0cf74e37c53c",
+    "name": "Johar Town",
+    "slug": "johar-town",
+    "originalId": "johar-town",
+    "latitude": 31.4692,
+    "longitude": 74.2726,
+    "radiusKm": 2,
+    "premium": false,
+    "roads": [
+      "Main Boulevard Johar Town",
+      "Abdul Haq Road",
+      "H Block Market Road",
+      "C Block Road",
+      "Khalid Bin Waleed Road",
+      "Sector J Road",
+      "Wahdat Road Link"
+    ]
+  },
+  {
+    "id": "ccd1341b-a791-4f75-9a95-b6355ec6ec2e",
+    "cityId": "aa68d0d7-a5ac-4d7a-9b73-0cf74e37c53c",
+    "name": "Gulberg",
+    "slug": "gulberg",
+    "originalId": "gulberg",
+    "latitude": 31.5209,
+    "longitude": 74.3464,
+    "radiusKm": 2,
+    "premium": true,
+    "roads": [
+      "M M Alam Road",
+      "Gulberg Main Boulevard",
+      "Shadman Market Road",
+      "Liberty Market Road",
+      "Barkat Market Road",
+      "New Garden Town Road",
+      "Cavalry Ground Road",
+      "Block C Lane"
+    ]
+  }
+]

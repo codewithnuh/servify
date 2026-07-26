@@ -1,0 +1,163 @@
+{
+  "info": {
+    "_postman_id": "a8d29f82-3e21-4f10-9c12-prisma-nextjs-api",
+    "name": "Prisma Next.js API Routes",
+    "description": "Collection for testing Next.js API routes with Prisma Client schema.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Providers",
+      "item": [
+        {
+          "name": "Get Filtered Providers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/providers?category=plumbing&city=lahore&verified=true&minRating=4.0&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "providers"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "plumbing",
+                  "description": "Filter by Category slug"
+                },
+                {
+                  "key": "city",
+                  "value": "lahore",
+                  "description": "Filter by City slug"
+                },
+                {
+                  "key": "area",
+                  "value": "gulberg",
+                  "description": "Filter by Area slug",
+                  "disabled": true
+                },
+                {
+                  "key": "verified",
+                  "value": "true",
+                  "description": "Filter verified providers"
+                },
+                {
+                  "key": "featured",
+                  "value": "true",
+                  "description": "Filter featured providers",
+                  "disabled": true
+                },
+                {
+                  "key": "minRating",
+                  "value": "4.0",
+                  "description": "Minimum provider rating"
+                },
+                {
+                  "key": "search",
+                  "value": "plumber",
+                  "description": "Search keyword in business name or description",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Provider Detail by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/providers/express-plumbing-services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "providers", "express-plumbing-services"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "Get Cities with Areas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"providerId\": \"PASTE_PROVIDER_UUID_HERE\",\n  \"userId\": \"OPTIONAL_USER_UUID\",\n  \"userName\": \"Ali Raza\",\n  \"userPhone\": \"+923001234567\",\n  \"serviceName\": \"Pipe Leakage Repair\",\n  \"scheduledAt\": \"2026-08-01T10:00:00.000Z\",\n  \"price\": 2500,\n  \"address\": \"House #123, Block H, Johar Town\",\n  \"notes\": \"Please bring heavy-duty pipe wrenches.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Submit Review & Update Average Rating",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"providerId\": \"PASTE_PROVIDER_UUID_HERE\",\n  \"userId\": \"OPTIONAL_USER_UUID\",\n  \"userName\": \"Hamza Khan\",\n  \"rating\": 5,\n  \"comment\": \"Excellent service! Fixed the issue within 30 minutes.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

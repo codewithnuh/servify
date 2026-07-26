@@ -1,0 +1,602 @@
+[
+  {
+    "id": "797de284-6374-4952-af7e-69ad2908db42",
+    "name": "Leak Repair",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "347f2801-cdde-4b27-81ca-ac35f1f437f7",
+    "name": "Pipe Installation",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "badbc500-960e-4f20-ab7f-1eae566eafec",
+    "name": "Drain Cleaning",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "c56fa77e-29d7-4d92-8fe1-c83489ffcb21",
+    "name": "Water Heater Installation",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "a852caf3-5242-4571-9eeb-f6c8839f2cc4",
+    "name": "Water Tank Installation",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "05fff91a-d125-4d9a-a94e-be1dff0743bd",
+    "name": "Bathroom Plumbing",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "6b47e685-db0b-4a54-8479-c5dcb74aa3f4",
+    "name": "Kitchen Plumbing",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "be81e5e5-0e61-4a0b-84c8-4d72aa048aa6",
+    "name": "Sewer Line Repair",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "c1216815-9ec4-4546-81e8-d16a04fa864d",
+    "name": "Emergency Plumbing",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "63821f1d-2f4e-4751-a23c-45385dcadf96",
+    "name": "Pipe Replacement",
+    "categoryId": "23e70c3d-933b-476a-ab1e-181b9bbeb9e9"
+  },
+  {
+    "id": "890c22d2-9bf5-4ab3-b822-84731d3e0c63",
+    "name": "House Wiring",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "67669923-c1a8-41db-a804-2c80ba86bfde",
+    "name": "Light Installation",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "b0f6df43-af2b-4744-a554-5987986cf72a",
+    "name": "Fan Installation",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "32c50622-59f2-4f3b-a406-2092228663ff",
+    "name": "Switch Board Repair",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "7e9b8b9d-1d17-4d6e-a5de-595a4f0524ad",
+    "name": "Circuit Breaker Repair",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "0fa5a2d5-4683-4d38-8fbb-ceabdc165450",
+    "name": "Generator Wiring",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "b4e48b2c-1d8e-4782-b35a-004fcc51cdb4",
+    "name": "Power Backup Installation",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "21b3e993-6400-4286-8577-d7cb80441d1e",
+    "name": "Electrical Inspection",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "fc2a3d2e-e5d7-428d-949f-0c6d8579616d",
+    "name": "Emergency Electrical Repair",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "695b18f0-a8a8-47c0-9f1b-8fc998d6637c",
+    "name": "LED Lighting",
+    "categoryId": "a13b5a9c-d6d4-41ef-ade1-0f98295fd067"
+  },
+  {
+    "id": "eaf66034-2dde-45f3-9edd-47b5bc25d023",
+    "name": "Engine Repair",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "2c3c15a3-7c34-40d0-9ed7-78fbd791e5fc",
+    "name": "Oil Change",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "b09deb83-84b8-4f21-a95a-309d176cc182",
+    "name": "Brake Repair",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "b638eedd-44a5-4d71-a160-507be945c1ff",
+    "name": "Battery Replacement",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "522d1968-1344-438e-a450-d1d099aaaeb3",
+    "name": "AC Service",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "d05cd10a-7d29-4e19-ac83-5a3033bbebfd",
+    "name": "Car Inspection",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "44bae075-5fb0-4aba-bcfb-b3e0d4c0f718",
+    "name": "Wheel Alignment",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "dcda65ce-bb9a-4972-89e6-38bee2a4d779",
+    "name": "Suspension Repair",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "873278e4-1524-47fd-9d46-89e82b57494c",
+    "name": "Engine Diagnostics",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "8bc65d72-7520-43d2-9cca-df9ae46f9b77",
+    "name": "Transmission Repair",
+    "categoryId": "396d5f14-d32a-44d5-bf7e-7fdad0169eb5"
+  },
+  {
+    "id": "02fbaf4d-19f5-4b7c-bed2-45414a65e5f1",
+    "name": "Mathematics",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "cad18199-33fa-482c-a4bc-ed34c57dafde",
+    "name": "Physics",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "ce6b1a51-e8dd-47f9-9671-c4b321b8a12d",
+    "name": "Chemistry",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "91191b29-4512-4e16-a493-17446814c235",
+    "name": "Biology",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "95421732-2cef-49d0-ab41-72629744b3d5",
+    "name": "English",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "4a206915-27fb-4d91-9183-b45e4a999882",
+    "name": "Computer Science",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "eb193a7c-cfdc-4a22-a7ab-5cf80fd193d9",
+    "name": "Urdu",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "86aacc81-3e94-4da3-b91e-cb1b65c50d4b",
+    "name": "Online Classes",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "4893338f-9f3d-42c9-8aed-d4f8949bd9d2",
+    "name": "Exam Preparation",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "fcbda014-7194-42b0-94d8-5ec6152fcfde",
+    "name": "Home Tuition",
+    "categoryId": "f8a8a554-a641-4dda-a69d-d5006d054110"
+  },
+  {
+    "id": "59fd4507-b812-4554-82e6-20a8c651c06f",
+    "name": "Home Deep Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "e165036e-ca2b-4c56-9882-f17a6b44416a",
+    "name": "Office Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "5a33c5aa-0cce-4169-9771-c751e32bb388",
+    "name": "Sofa Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "c865c14e-4a5d-4410-aeec-098495cd7976",
+    "name": "Carpet Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "df3ad76c-998d-441a-b884-332d0707dbfa",
+    "name": "Kitchen Deep Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "303b82cd-1dde-4186-bd63-68af22a2d8f4",
+    "name": "Bathroom Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "45693186-7742-4bca-bca8-44fb7e1b3dd4",
+    "name": "Window Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "00647696-01de-4cc0-bb69-46ed9e8050a5",
+    "name": "Floor Polishing",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "051c8f1b-cb96-44ec-b8fa-e1103e0403bb",
+    "name": "Move-in Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "401a4531-ccd7-423d-97f6-065f25fcd741",
+    "name": "Move-out Cleaning",
+    "categoryId": "93c70547-a037-4ae1-847a-194aa6c85fd0"
+  },
+  {
+    "id": "9eae3b31-4a63-4180-99f9-93b678bed005",
+    "name": "Interior Painting",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "092fb6ca-fa5a-453f-a3d4-32e3f77b2771",
+    "name": "Exterior Painting",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "1099be6b-c39b-431c-a359-0edbdf9b8301",
+    "name": "Wallpaper Installation",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "f1fc8fc3-bc4c-41c7-8f53-945f53c5987c",
+    "name": "Wood Painting",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "ff86814e-5cad-4b98-9474-7e92194bc0ac",
+    "name": "Metal Painting",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "2bfc2963-59ef-4826-ab14-4c15f50b568a",
+    "name": "Waterproofing",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "fa56f8a0-1a17-4308-8d1c-febf7a0b5134",
+    "name": "Texture Finish",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "71d8cd7a-739a-46c2-b5aa-90c382c2cb6b",
+    "name": "Paint Removal",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "b6e7f3f4-0a54-4e25-8512-2b64148e05b7",
+    "name": "Ceiling Painting",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "2f5ebb43-6393-4892-b573-43df7393c20f",
+    "name": "Facade Painting",
+    "categoryId": "ade2655a-075c-49b1-adf3-e0ac95994844"
+  },
+  {
+    "id": "656bc511-51b6-46de-9094-5a1e08772447",
+    "name": "Furniture Making",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "0323e804-e51d-4360-a644-5060fa673f36",
+    "name": "Cabinet Installation",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "f7e7521c-d4e4-49ff-8929-169c217da49b",
+    "name": "Door Repair",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "3f463f8d-158b-47ef-9ccd-579db275693a",
+    "name": "Window Repair",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "22da596c-35c0-4253-9f9b-c12aead81038",
+    "name": "Wooden Flooring",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "5cd08686-0a94-4240-b892-f6cb282b50fb",
+    "name": "Kitchen Cabinets",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "cbb870cc-5072-49dc-b1f8-8ca4bae738df",
+    "name": "Wardrobe Design",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "64d2e7b7-3163-4dbb-a33a-866902b3a8c9",
+    "name": "Shelf Installation",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "53a95126-77bc-4fa7-b6b6-3c98651926a0",
+    "name": "Furniture Polishing",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "ef5a7075-0726-4994-865b-4780ebd1367d",
+    "name": "Custom Woodwork",
+    "categoryId": "83a4b368-eea4-48dd-ad5c-2adf85fd64a6"
+  },
+  {
+    "id": "96d3fc35-9ff7-48b3-82ec-592bfc4b67e6",
+    "name": "AC Installation",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "e64a4092-3bec-4049-a948-742567bf92f8",
+    "name": "AC Repair",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "9ef50b1f-e05c-4c4f-a9a5-4f9862ef82a1",
+    "name": "AC Gas Refill",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "efc77512-4753-48e7-b3d6-2624cbd20195",
+    "name": "AC Deep Cleaning",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "1c3b4303-edd0-4ea8-ad87-19dbd40f0e0a",
+    "name": "Inverter AC Service",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "480f290a-1ddb-4967-9dc3-17386f4941d9",
+    "name": "Window AC Service",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "3f844bd8-89e7-4407-889b-30831f42af40",
+    "name": "Split AC Service",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "0ca4ae50-696e-45d3-83a9-5099b4583e59",
+    "name": "Central AC Repair",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "1affa308-fdb2-4a1f-add3-dba4cfeb0723",
+    "name": "AC Annual Maintenance",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "94cc086e-2a43-4f4a-aa08-39e67aa0ae9e",
+    "name": "Thermostat Replacement",
+    "categoryId": "ef1b1137-3de2-4c05-b34b-33c6cece7ba4"
+  },
+  {
+    "id": "2dff2b42-13f8-4dfc-93ee-62666464082e",
+    "name": "Washing Machine Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "d0352be9-73a6-4f3e-acee-ea671ed1ccc0",
+    "name": "Refrigerator Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "32419112-a8e9-4a30-b400-75c060b1f706",
+    "name": "Microwave Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "c27b096e-30e3-4223-b850-b5d4011a99a7",
+    "name": "Oven Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "506362e6-52e7-4b13-b961-00edaed06cb0",
+    "name": "Dishwasher Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "c2142803-4fac-4987-b8d3-ecae84447aaa",
+    "name": "Dryer Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "9dd5706e-6827-4671-bf28-ad398b3b5a2e",
+    "name": "Freezer Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "ec274d7b-c4aa-4248-925a-7b7ffe659ebc",
+    "name": "Ice Maker Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "93bdab07-0fb8-4541-866d-31f0e7f9d945",
+    "name": "Water Dispenser Repair",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "e9dc6ae6-2114-44a0-a932-8b990323f854",
+    "name": "Appliance Installation",
+    "categoryId": "9f94d739-3a95-46d2-97b3-f58aaf513773"
+  },
+  {
+    "id": "f8326666-ef15-440c-a2a2-83c03c49e0b0",
+    "name": "General Pest Control",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "71dfd57e-c05f-4694-8f1d-1a336bd96474",
+    "name": "Termite Treatment",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "421169b0-552a-4d7d-b525-a1bf12d1ca90",
+    "name": "Mosquito Control",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "7bcd1e6e-1557-4ff5-acbc-54ccfbee7c76",
+    "name": "Cockroach Treatment",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "5b0a60b1-4da8-43b0-811a-083cc3396b3f",
+    "name": "Bed Bug Treatment",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "b502e896-16f9-481f-8af4-ae4120680ce2",
+    "name": "Ant Control",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "e3efab5f-0942-413e-95f2-cfcb6dd97f11",
+    "name": "Rodent Control",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "4206c93a-edc5-4b1f-8e77-ba0417a6817b",
+    "name": "Fumigation Service",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "4c5086e0-c98b-4e49-b568-a42024e1cc35",
+    "name": "Wood Borer Treatment",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "15625f2a-211a-459f-a308-0762b350bfe9",
+    "name": "Lizard Control",
+    "categoryId": "c544480c-1e7b-4e8a-a051-ee461c2844c6"
+  },
+  {
+    "id": "0e77dd49-be84-4d97-9f93-095b6fc616cb",
+    "name": "CCTV Camera Installation",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "dec21a72-cf1d-4e4a-b5af-52f350657689",
+    "name": "IP Camera Setup",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "d8ce20ef-60da-40c0-be3c-8438281b7e71",
+    "name": "DVR Installation",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "299049d8-1c09-456c-93c6-05e3742da519",
+    "name": "NVR Setup",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "f3a974ac-b049-43c0-8f24-188f7b1a8f52",
+    "name": "Wireless Camera Installation",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "14b6cfa7-87b8-4a27-97c5-120bb09eead4",
+    "name": "Camera Repair",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "53578f04-c499-47c7-944a-f6fba2b3b012",
+    "name": "Cable Laying",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "c1edaaba-1b55-4791-a375-2c30bbb17472",
+    "name": "System Configuration",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "a90ce69b-fc99-48e3-8f92-6201b4996d9c",
+    "name": "Remote Viewing Setup",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "8be6d176-45c5-475c-80e8-1f40a6f213ab",
+    "name": "Security System Maintenance",
+    "categoryId": "0e58e756-5ee7-4d5f-92f7-c9cd1ce4f2c8"
+  },
+  {
+    "id": "defbfadf-46f1-47b1-a290-05d32ca8512e",
+    "name": "General Repairs",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "dfa32901-bca9-4632-a0f7-e4eb10fb89db",
+    "name": "Furniture Assembly",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "0f8bdd7c-32df-4695-b061-2adc5b44cdc2",
+    "name": "Shelf Mounting",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "80697195-3e75-4070-aa8f-51a44f69b5d0",
+    "name": "TV Mounting",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "45ad5ce5-6996-4dc0-ac0b-7e0dedcccce4",
+    "name": "Door Hinge Repair",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "21dd7b3f-03d7-4b3b-a3f3-afddbbd376e5",
+    "name": "Caulking",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "ecd4952c-5114-45d7-8eee-7b278e6da214",
+    "name": "Painting Touch Up",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "be8f985a-b92c-435c-855f-b8be94cf2107",
+    "name": "Pipe Fixing",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "4ee0a6d9-ebd0-4424-b449-b62708939c92",
+    "name": "Light Fixture Installation",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  },
+  {
+    "id": "dc19234d-9888-46cd-b7cb-f798b8758add",
+    "name": "Minor Electrical Work",
+    "categoryId": "f82ded6b-41e8-419f-a4ba-04bb81bb5848"
+  }
+]
