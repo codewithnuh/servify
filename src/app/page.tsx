@@ -8,14 +8,17 @@ import FeaturedCities from "@/components/landing/FeaturedCities";
 import AppPromo from "@/components/landing/AppPromo";
 import Footer from "@/components/landing/Footer";
 import Container from "@/components/globals/Container"
-export default function Home() {
+import { getAllCategories } from "./actions/categories";
+export default async function Home() {
+  const categories = await getAllCategories({ limit: 6 });
+  console.log(categories)
   return (
     <>
       <Container>
       <Navbar />
       <main>
         <HeroSection />
-        <CategorySection />
+        <CategorySection categories={categories} />
         <WhyChooseUs />
         <TopProfessionals />
         <EmergencyServices />

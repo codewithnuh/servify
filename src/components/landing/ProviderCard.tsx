@@ -26,11 +26,11 @@ export default function ProviderCard({ provider }: ProviderCardProps) {
   const [favorited, setFavorited] = useState(false);
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border/60 bg-white p-5 transition-all hover:-translate-y-1 hover:border-accent/20 hover:shadow-lg">
+    <div className="group relative overflow-hidden rounded-2xl border border-border/60 bg-white p-7 transition-all hover:-translate-y-1 hover:border-accent/20 hover:shadow-lg">
       {/* Favorite Button */}
-      <button
+      <Button
         onClick={() => setFavorited(!favorited)}
-        className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-sm backdrop-blur-sm transition-transform hover:scale-110"
+        className="absolute right-4 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-sm backdrop-blur-sm transition-transform hover:scale-110"
         aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
       >
         <svg
@@ -49,7 +49,7 @@ export default function ProviderCard({ provider }: ProviderCardProps) {
             d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"
           />
         </svg>
-      </button>
+      </Button>
 
       {/* Image */}
       <div className="relative mb-4 overflow-hidden rounded-xl">

@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { Button, Input,TextField,Label,InputGroup,Chip } from "@heroui/react";
 import {FaSearch} from "react-icons/fa";
@@ -12,10 +11,6 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden  pb-20 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
-      {/* Decorative blobs */}
-      <div className="pointer-events-none absolute -top-40 right-0 -z-10 h-[600px] w-[600px] rounded-full bg-accent/5 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[500px] w-[500px] rounded-full bg-accent/5 blur-3xl" />
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           {/* Badge */}
@@ -23,7 +18,6 @@ export default function HeroSection() {
             <CircleFill width={6} />
              <Chip.Label>Over 10,000 Local Pros</Chip.Label>
           </Chip>
-
           {/* Headline */}
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Book Top-Rated Local
