@@ -49,7 +49,7 @@ export default function CategorySection({categories}:CategoryListProps) {
             const Icon = cat.icon;
 
             return (
-              <Link key={cat.slug} href="#" className="group">
+              <Link key={cat.slug} href={cat.slug} className="group">
                 <div
                   className="
                     relative flex flex-col gap-4 rounded-2xl

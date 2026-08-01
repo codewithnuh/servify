@@ -6,6 +6,9 @@ type CategoriesParams = {
 }
 
 export const getAllCategories = async ({limit=6}:CategoriesParams) => {
-  const categories = await db.category.findMany({take:limit});
+  const categories = await db.category.findMany({
+    take: limit, orderBy: {
+    name:'asc'
+  }});
   return categories;
 }

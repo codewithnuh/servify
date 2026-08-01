@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Selection } from "@heroui/react";
 import { Button, Dropdown, Label } from "@heroui/react";
+import type { Category } from "@prisma/client";
 
 const services = [
   { label: "Home Cleaning", href: "#" },
@@ -22,12 +23,14 @@ const cities = [
   "Miami",
   "Seattle",
 ];
-
-export default function Navbar() {
+type NavBarProps={
+  categories: Category[];
+}
+export default function Navbar({categories}:NavBarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState<Selection>(new Set(["New York"]));
   const [selectedService, setSelectedService] = useState<Selection>(new Set(["Plumbing"]));
-
+  const [selectedCategory, setSelectedCategory] = useState<Selection>(new Set(categories[0]?.name));
   // Convert Selection Set to a plain string for rendering
   const currentCity = Array.from(selectedCity)[0]?.toString() || "Select Location";
   const currentService = Array.from(selectedService)[0]?.toString() || "Select Service";
@@ -59,61 +62,6 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-8 md:flex">
-          {/* Location Selector Dropdown */}
-          <Dropdown>
-            <Button
-              variant="tertiary"
-              className="flex items-center bg-transparent gap-1.5 p-0 text-sm font-normal text-muted hover:text-foreground"
-            >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.5}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-                />
-              </svg>
-              {currentCity}
-              <svg
-                className="h-3 w-3"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                />
-              </svg>
-            </Button>
-            <Dropdown.Popover className="min-w-45]">
-              <Dropdown.Menu
-                selectionMode="single"
-                selectedKeys={selectedCity}
-                onSelectionChange={setSelectedCity}
-              >
-                {cities.map((city) => (
-                  <Dropdown.Item key={city} id={city} textValue={city}>
-                    <Dropdown.ItemIndicator />
-                    <Label>{city}</Label>
-                  </Dropdown.Item>
-                ))}
-              </Dropdown.Menu>
-            </Dropdown.Popover>
-          </Dropdown>
-
           {/* Services Dropdown */}
           <Dropdown>
             <Button

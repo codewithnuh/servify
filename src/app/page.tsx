@@ -9,16 +9,18 @@ import AppPromo from "@/components/landing/AppPromo";
 import Footer from "@/components/landing/Footer";
 import Container from "@/components/globals/Container"
 import { getAllCategories } from "./actions/categories";
+import { getAllServices } from "./actions/services";
+import { getAllCities } from "./actions/locations";
 export default async function Home() {
   const categories = await getAllCategories({ limit: 6 });
-  console.log(categories)
+  const services = await getAllServices();
+  const cities = await getAllCities();
   return (
     <>
       <Container>
-      <Navbar />
+      <Navbar categories={categories} />
       <main>
-        <HeroSection />
-        <CategorySection categories={categories} />
+        <HeroSection services={services} cities={cities}/>
         <WhyChooseUs />
         <TopProfessionals />
         <EmergencyServices />
