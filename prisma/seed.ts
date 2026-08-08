@@ -1,289 +1,354 @@
-import { readFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PrismaClient } from "@prisma/client";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const seedDir = join(__dirname, "..", "seed");
+
 const prisma = new PrismaClient();
 
-function loadJson<T>(file: string): T[] {
+type JsonRecord = Record<string, any>;
+
+function loadJson<T extends JsonRecord>(file: string): T[] {
   const path = join(seedDir, file);
+
   if (!existsSync(path)) {
-    console.warn(`  ⚠ ${file} not found, skipping`);
+    console.warn(`⚠ ${file} not found, skipping`);
     return [];
   }
-  return JSON.parse(readFileSync(path, "utf-8"));
+
+  try {
+    return JSON.parse(readFileSync(path, "utf8")) as T[];
+  } catch (error) {
+    throw new Error(`Failed to parse ${file}: ${String(error)}`);
+  }
+}
+
+async function cleanupDatabase() {
+  console.log("Cleaning database...");
+
+  // Delete children before parents because of foreign-key constraints.
+  await prisma.$transaction(
+    [
+      prisma.booking.deleteMany(),
+      prisma.favorite.deleteMany(),
+      prisma.galleryImage.deleteMany(),
+      prisma.review.deleteMany(),
+      prisma.workingHour.deleteMany(),
+      prisma.providerService.deleteMany(),
+      prisma.provider.deleteMany(),
+      prisma.user.deleteMany(),
+      prisma.service.deleteMany(),
+      prisma.area.deleteMany(),
+      prisma.city.deleteMany(),
+      prisma.category.deleteMany(),
+    ],
+    {
+      timeout: 120_000,
+    }
+  );
+
+  console.log("✓ Database cleaned\n");
+}
+
+async function seedCategories() {
+  const categories = loadJson("categories.json");
+
+  if (!categories.length) return;
+
+  await prisma.category.createMany({
+    data: categories.map((cat) => ({
+      id: cat.id,
+      name: cat.name,
+      slug: cat.slug,
+      icon: cat.icon ?? null,
+    })),
+  });
+
+  console.log(`✓ ${categories.length} categories`);
+}
+
+async function seedCities() {
+  const cities = loadJson("cities.json");
+
+  if (!cities.length) return;
+
+  await prisma.city.createMany({
+    data: cities.map((city) => ({
+      id: city.id,
+      name: city.name,
+      slug: city.slug,
+      province: city.province,
+      latitude: city.latitude,
+      longitude: city.longitude,
+    })),
+  });
+
+  console.log(`✓ ${cities.length} cities`);
+}
+
+async function seedAreas() {
+  const areas = loadJson("areas.json");
+
+  if (!areas.length) return;
+
+  await prisma.area.createMany({
+    data: areas.map((area) => ({
+      id: area.id,
+      cityId: area.cityId,
+      name: area.name,
+      slug: area.slug,
+      latitude: area.latitude,
+      longitude: area.longitude,
+      radiusKm: area.radiusKm ?? null,
+      premium: area.premium ?? false,
+      roads: area.roads ?? [],
+    })),
+  });
+
+  console.log(`✓ ${areas.length} areas`);
+}
+
+async function seedServices() {
+  const services = loadJson("services.json");
+
+  if (!services.length) return;
+
+  await prisma.service.createMany({
+    data: services.map((service) => ({
+      id: service.id,
+      name: service.name,
+      categoryId: service.categoryId,
+    })),
+  });
+
+  console.log(`✓ ${services.length} services`);
+}
+
+async function seedUsers() {
+  const users = loadJson("users.json");
+
+  if (!users.length) return;
+
+  await prisma.user.createMany({
+    data: users.map((user) => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone ?? null,
+      avatarUrl: user.avatarUrl ?? null,
+      createdAt: new Date(user.createdAt),
+      updatedAt: new Date(user.updatedAt),
+    })),
+  });
+
+  console.log(`✓ ${users.length} users`);
+}
+
+async function seedProviders() {
+  const providers = loadJson("providers.json");
+
+  if (!providers.length) return;
+
+  await prisma.provider.createMany({
+    data: providers.map((p) => ({
+      id: p.id,
+      businessName: p.businessName,
+      slug: p.slug,
+      categoryId: p.categoryId,
+      areaId: p.areaId,
+      latitude: p.latitude,
+      longitude: p.longitude,
+      description: p.description,
+      yearsExperience: p.yearsExperience,
+      verified: p.verified,
+      featured: p.featured,
+      price: p.price,
+      pricingType: p.pricingType,
+      rating: p.rating,
+      reviewCount: p.reviewCount,
+      completedJobs: p.completedJobs,
+      responseTime: p.responseTime,
+      responseRate: p.responseRate,
+      phone: p.phone,
+      whatsapp: p.whatsapp,
+      address: p.address,
+      image: p.image,
+      emergencyService: p.emergencyService,
+      joinedAt: new Date(p.joinedAt),
+      lastActiveAt: new Date(p.lastActiveAt),
+      languages: p.languages,
+      acceptsOnlinePayments: p.acceptsOnlinePayments,
+      warranty: p.warranty,
+    })),
+  });
+
+  console.log(`✓ ${providers.length} providers`);
+}
+
+async function seedProviderServices() {
+  const providerServices = loadJson("provider-services.json");
+
+  if (!providerServices.length) return;
+
+  await prisma.providerService.createMany({
+    data: providerServices.map((ps) => ({
+      providerId: ps.providerId,
+      serviceId: ps.serviceId,
+    })),
+  });
+
+  console.log(`✓ ${providerServices.length} provider-services`);
+}
+
+async function seedWorkingHours() {
+  const workingHours = loadJson("working-hours.json");
+
+  if (!workingHours.length) return;
+
+  await prisma.workingHour.createMany({
+    data: workingHours.map((wh) => ({
+      id: wh.id,
+      providerId: wh.providerId,
+      dayOfWeek: wh.dayOfWeek,
+      openTime: wh.openTime,
+      closeTime: wh.closeTime,
+      isAvailable: wh.isAvailable,
+    })),
+  });
+
+  console.log(`✓ ${workingHours.length} working-hours`);
+}
+
+async function seedReviews() {
+  const reviews = loadJson("reviews.json");
+
+  if (!reviews.length) return;
+
+  await prisma.review.createMany({
+    data: reviews.map((r) => ({
+      id: r.id,
+      providerId: r.providerId,
+      userId: r.userId ?? null,
+      userName: r.userName ?? null,
+      rating: r.rating,
+      comment: r.comment ?? null,
+      createdAt: new Date(r.createdAt),
+    })),
+  });
+
+  console.log(`✓ ${reviews.length} reviews`);
+}
+
+async function seedGalleryImages() {
+  const galleryImages = loadJson("gallery-images.json");
+
+  if (!galleryImages.length) return;
+
+  await prisma.galleryImage.createMany({
+    data: galleryImages.map((gi) => ({
+      id: gi.id,
+      providerId: gi.providerId,
+      url: gi.url,
+      isPrimary: gi.isPrimary,
+      createdAt: new Date(gi.createdAt),
+    })),
+  });
+
+  console.log(`✓ ${galleryImages.length} gallery-images`);
+}
+
+async function seedFavorites() {
+  const favorites = loadJson("favorites.json");
+
+  if (!favorites.length) return;
+
+  await prisma.favorite.createMany({
+    data: favorites.map((fav) => ({
+      userId: fav.userId,
+      providerId: fav.providerId,
+      createdAt: new Date(fav.createdAt),
+    })),
+  });
+
+  console.log(`✓ ${favorites.length} favorites`);
+}
+
+async function seedBookings() {
+  const bookings = loadJson("bookings.json");
+
+  if (!bookings.length) return;
+
+  await prisma.booking.createMany({
+    data: bookings.map((b) => ({
+      id: b.id,
+      providerId: b.providerId,
+      userId: b.userId ?? null,
+      userName: b.userName,
+      userPhone: b.userPhone ?? null,
+      serviceName: b.serviceName ?? null,
+      status: b.status,
+      scheduledAt: new Date(b.scheduledAt),
+      price: b.price,
+      address: b.address,
+      notes: b.notes ?? null,
+      createdAt: new Date(b.createdAt),
+      updatedAt: new Date(b.updatedAt),
+    })),
+  });
+
+  console.log(`✓ ${bookings.length} bookings`);
 }
 
 async function main() {
-  console.log("Seeding database...\n");
+  const start = Date.now();
 
-  // Clear existing tables in reverse dependency order
-  // console.log("Cleaning up old data...");
-  // await prisma.booking.deleteMany();
-  // await prisma.favorite.deleteMany();
-  // await prisma.galleryImage.deleteMany();
-  // await prisma.review.deleteMany();
-  // await prisma.workingHour.deleteMany();
-  // await prisma.providerService.deleteMany();
-  // await prisma.provider.deleteMany();
-  // await prisma.user.deleteMany();
-  // await prisma.service.deleteMany();
-  // await prisma.area.deleteMany();
-  // await prisma.city.deleteMany();
-  // await prisma.category.deleteMany();
-  // console.log("✓ Database cleared\n");
-  // 1. Categories
-  const categories = loadJson<any>("categories.json");
-  for (const cat of categories) {
-    await prisma.category.upsert({
-      where: { id: cat.id },
-      update: {},
-      create: {
-        id: cat.id,
-        name: cat.name,
-        slug: cat.slug,
-        icon: cat.icon ?? null,
-      },
-    });
+  console.log("================================");
+  console.log("       DATABASE SEED");
+  console.log("================================\n");
+
+  // Safety guard: never run this destructive seed in production.
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("❌ Refusing to seed production database.");
   }
-  console.log(`  ✓ ${categories.length} categories`);
 
-  // 2. Cities
-  const cities = loadJson<any>("cities.json");
-  for (const city of cities) {
-    await prisma.city.upsert({
-      where: { id: city.id },
-      update: {},
-      create: {
-        id: city.id,
-        name: city.name,
-        slug: city.slug,
-        province: city.province,
-        latitude: city.latitude,
-        longitude: city.longitude,
-      },
-    });
-  }
-  console.log(`  ✓ ${cities.length} cities`);
+  // Completely clear existing seed data.
+  await cleanupDatabase();
 
-  // 3. Areas
-  const areas = loadJson<any>("areas.json");
-  for (const area of areas) {
-    await prisma.area.upsert({
-      where: { id: area.id },
-      update: {},
-      create: {
-        id: area.id,
-        cityId: area.cityId,
-        name: area.name,
-        slug: area.slug,
-        latitude: area.latitude,
-        longitude: area.longitude,
-        radiusKm: area.radiusKm ?? null,
-        premium: area.premium ?? false,
-        roads: area.roads ?? [],
-      },
-    });
-  }
-  console.log(`  ✓ ${areas.length} areas`);
+  console.log("Seeding...\n");
 
-  // 4. Services
-  const services = loadJson<any>("services.json");
-  for (const svc of services) {
-    await prisma.service.upsert({
-      where: { id: svc.id },
-      update: {},
-      create: {
-        id: svc.id,
-        name: svc.name,
-        categoryId: svc.categoryId,
-      },
-    });
-  }
-  console.log(`  ✓ ${services.length} services`);
+  // Parent tables first.
+  await seedCategories();
+  await seedCities();
 
-  // 5. Users
-  const users = loadJson<any>("users.json");
-  for (const user of users) {
-    await prisma.user.upsert({
-      where: { id: user.id },
-      update: {},
-      create: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone ?? null,
-        avatarUrl: user.avatarUrl ?? null,
-        createdAt: new Date(user.createdAt),
-        updatedAt: new Date(user.updatedAt),
-      },
-    });
-  }
-  console.log(`  ✓ ${users.length} users`);
+  // Tables depending on parents.
+  await seedAreas();
+  await seedServices();
+  await seedUsers();
+  await seedProviders();
 
-  // 6. Providers
-  const providers = loadJson<any>("providers.json");
-  for (const p of providers) {
-    await prisma.provider.upsert({
-      where: { id: p.id },
-      update: {},
-      create: {
-        id: p.id,
-        businessName: p.businessName,
-        slug: p.slug,
-        categoryId: p.categoryId,
-        areaId: p.areaId,
-        latitude: p.latitude,
-        longitude: p.longitude,
-        description: p.description,
-        yearsExperience: p.yearsExperience,
-        verified: p.verified,
-        featured: p.featured,
-        price: p.price,
-        pricingType: p.pricingType,
-        rating: p.rating,
-        reviewCount: p.reviewCount,
-        completedJobs: p.completedJobs,
-        responseTime: p.responseTime,
-        responseRate: p.responseRate,
-        phone: p.phone,
-        whatsapp: p.whatsapp,
-        address: p.address,
-        image: p.image,
-        emergencyService: p.emergencyService,
-        joinedAt: new Date(p.joinedAt),
-        lastActiveAt: new Date(p.lastActiveAt),
-        languages: p.languages,
-        acceptsOnlinePayments: p.acceptsOnlinePayments,
-        warranty: p.warranty,
-      },
-    });
-  }
-  console.log(`  ✓ ${providers.length} providers`);
+  // Provider-dependent tables.
+  await seedProviderServices();
+  await seedWorkingHours();
+  await seedReviews();
+  await seedGalleryImages();
+  await seedFavorites();
+  await seedBookings();
 
-  // 7. ProviderServices (join table)
-  const providerServices = loadJson<any>("provider-services.json");
-  for (const ps of providerServices) {
-    await prisma.providerService.upsert({
-      where: {
-        providerId_serviceId: {
-          providerId: ps.providerId,
-          serviceId: ps.serviceId,
-        },
-      },
-      update: {},
-      create: {
-        providerId: ps.providerId,
-        serviceId: ps.serviceId,
-      },
-    });
-  }
-  console.log(`  ✓ ${providerServices.length} provider-services`);
+  const elapsed = ((Date.now() - start) / 1000).toFixed(2);
 
-  // 8. WorkingHours
-  const workingHours = loadJson<any>("working-hours.json");
-  for (const wh of workingHours) {
-    await prisma.workingHour.upsert({
-      where: { id: wh.id },
-      update: {},
-      create: {
-        id: wh.id,
-        providerId: wh.providerId,
-        dayOfWeek: wh.dayOfWeek,
-        openTime: wh.openTime,
-        closeTime: wh.closeTime,
-        isAvailable: wh.isAvailable,
-      },
-    });
-  }
-  console.log(`  ✓ ${workingHours.length} working-hours`);
-
-  // 9. Reviews
-  const reviews = loadJson<any>("reviews.json");
-  for (const r of reviews) {
-    await prisma.review.upsert({
-      where: { id: r.id },
-      update: {},
-      create: {
-        id: r.id,
-        providerId: r.providerId,
-        userId: r.userId ?? null,
-        userName: r.userName ?? null,
-        rating: r.rating,
-        comment: r.comment ?? null,
-        createdAt: new Date(r.createdAt),
-      },
-    });
-  }
-  console.log(`  ✓ ${reviews.length} reviews`);
-
-  // 10. GalleryImages
-  const galleryImages = loadJson<any>("gallery-images.json");
-  for (const gi of galleryImages) {
-    await prisma.galleryImage.upsert({
-      where: { id: gi.id },
-      update: {},
-      create: {
-        id: gi.id,
-        providerId: gi.providerId,
-        url: gi.url,
-        isPrimary: gi.isPrimary,
-        createdAt: new Date(gi.createdAt),
-      },
-    });
-  }
-  console.log(`  ✓ ${galleryImages.length} gallery-images`);
-
-  // 11. Favorites (compound key: userId + providerId)
-  const favorites = loadJson<any>("favorites.json");
-  for (const fav of favorites) {
-    await prisma.favorite.upsert({
-      where: {
-        userId_providerId: { userId: fav.userId, providerId: fav.providerId },
-      },
-      update: {},
-      create: {
-        userId: fav.userId,
-        providerId: fav.providerId,
-        createdAt: new Date(fav.createdAt),
-      },
-    });
-  }
-  console.log(`  ✓ ${favorites.length} favorites`);
-
-  // 12. Bookings
-  const bookings = loadJson<any>("bookings.json");
-  for (const b of bookings) {
-    await prisma.booking.upsert({
-      where: { id: b.id },
-      update: {},
-      create: {
-        id: b.id,
-        providerId: b.providerId,
-        userId: b.userId ?? null,
-        userName: b.userName,
-        userPhone: b.userPhone ?? null,
-        serviceName: b.serviceName ?? null,
-        status: b.status,
-        scheduledAt: new Date(b.scheduledAt),
-        price: b.price,
-        address: b.address,
-        notes: b.notes ?? null,
-        createdAt: new Date(b.createdAt),
-        updatedAt: new Date(b.updatedAt),
-      },
-    });
-  }
-  console.log(`  ✓ ${bookings.length} bookings`);
-
-  console.log("\n✓ Database seeded successfully!");
+  console.log("\n================================");
+  console.log(`✓ Seed completed in ${elapsed}s`);
+  console.log("================================");
 }
 
 main()
-  .catch((e) => {
-    console.error("Seed failed:", e);
-    process.exit(1);
+  .catch((error) => {
+    console.error("\n✗ Seed failed:");
+    console.error(error);
+    process.exitCode = 1;
   })
-  .finally(() => prisma.$disconnect());
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

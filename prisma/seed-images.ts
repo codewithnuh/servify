@@ -1,7 +1,11 @@
 /**
  * One-off seed: replace the broken local `/images/...` provider photos with
- * real, verified Unsplash CDN URLs — unique per provider and relevant to the
- * provider's category.
+ * real, verified Unsplash CDN URLs.
+ *
+ * Every provider image is a SERVICE-MATCHED WORK SHOT from the provider's own
+ * category (plumber -> plumbing work photo, painter -> painting photo, etc.),
+ * and every portrait fallback is a MALE professional, matching the seed data
+ * where all providers are male.
  *
  * Updates BOTH the database and the seed JSON files so a future `pnpm seed`
  * stays in sync with what the app shows today.
@@ -24,29 +28,30 @@ const W = "https://images.unsplash.com/photo-";
 const SQ = "?auto=format&fit=crop&w=600&h=600&q=80"; // square card/avatar
 const LG = "?auto=format&fit=crop&w=1200&h=800&q=80"; // landscape gallery
 
-/** Verified-good Unsplash photo ids (HEAD-checked against the CDN). */
-const PORTRAITS = [
+/** Verified-good MALE professional portraits (HEAD-checked against the CDN). */
+const MALE_PORTRAITS = [
+  "1547425260-76bcadfb4f2c",
+  "1521119989659-a83eee488004",
+  "1506277886164-e25aa3f4ef7f",
+  "1568602471122-7832951cc4c5",
+  "1607990281513-2c110a25bd8c",
+  "1552058544-f2b08422138a",
+  "1552374196-c4e7ffc6e126",
+  "1570295999919-56ceb5ecca61",
+  "1500048993953-d23a436266cf",
+  "1531427186611-ecfd6d936c79",
+  "1564564321837-a57b7070ac4f",
   "1507003211169-0a1dd7228f2d",
   "1500648767791-00dcc994a43e",
   "1472099645785-5658abf4ff4e",
   "1506794778202-cad84cf45f1d",
   "1519085360753-af0119f7cbe7",
-  "1534528741775-53994a69daeb",
-  "1494790108377-be9c29b29330",
-  "1438761681033-6461ffad8d80",
-  "1544005313-94ddf0286df2",
-  "1524504388940-b1c1722653e1",
-  "1554151228-14d9def656e4",
-  "1573496359142-b8d87734a5a2",
-  "1560250097-0b93528c311a",
   "1633332755192-727a05c4013d",
-  "1580489944761-15a19d654956",
-  "1504257432389-52343af06ae3",
-  "1519345182560-3f2917c472ef",
   "1508214751196-bcfd4ca60f91",
-  "1567532939604-b6b5b0db2604",
+  "1560250097-0b93528c311a",
 ];
 
+/** Verified-good work shots, grouped by category slug (male tradespeople). */
 const WORK: Record<string, string[]> = {
   "ac-technician": [
     "1581092918056-0c4c3acd3789",
@@ -73,6 +78,7 @@ const WORK: Record<string, string[]> = {
     "1616486338812-3dadae4b4ace",
     "1606813907291-d86efa9b94db",
     "1620626011761-996317b8d101",
+    "1611284446314-60a58ac0deb9",
   ],
   "cctv-installer": [
     "1558002038-1055907df827",
@@ -90,7 +96,7 @@ const WORK: Record<string, string[]> = {
     "1600585154340-be6161a56a0c",
     "1583947215259-38e31be8751f",
     "1563453392212-326f5e854473",
-    "1584622650111-993a426fbf0a",
+    "1556910103-1c02745aae4d",
   ],
   electrician: [
     "1621905251189-08b45d6a269e",
@@ -153,9 +159,11 @@ const WORK: Record<string, string[]> = {
     "1523240795612-9a054b0db644",
     "1577896851231-70ef18881754",
     "1522202176988-66273c2fd55f",
+    "1568992687947-868a62a9f521",
   ],
 };
 
+const DEFAULT_WORK = WORK.handyman ?? MALE_PORTRAITS;
 const GALLERY_COUNT = 4;
 
 /** Deterministic string hash so the same provider always gets the same images. */
@@ -167,11 +175,8 @@ function hashString(input: string): number {
   return hash;
 }
 
-/** Work shots for categories missing a curated list (handyman is safe). */
-const DEFAULT_WORK = WORK.handyman ?? [];
-
 function workList(slug: string): string[] {
-  return [...(WORK[slug] ?? DEFAULT_WORK), ...PORTRAITS];
+  return WORK[slug] ?? DEFAULT_WORK;
 }
 
 function organicDate(h: number): Date {
@@ -179,7 +184,6 @@ function organicDate(h: number): Date {
 }
 
 async function main() {
-  // 1. Load current seed data
   const providersPath = join(seedDir, "providers.json");
   const galleryPath = join(seedDir, "gallery-images.json");
 
@@ -201,15 +205,12 @@ async function main() {
       }>)
     : [];
 
-  // 2. Map provider -> category slug
+  // Map provider -> category slug
   const dbProviders = await prisma.provider.findMany({
     select: { id: true, slug: true, category: { select: { slug: true } } },
   });
-  const slugByProvider = new Map(
-    dbProviders.map((p) => [p.id, p.category.slug]),
-  );
+  const slugByProvider = new Map(dbProviders.map((p) => [p.id, p.category.slug]));
 
-  // 3. Compute new images
   const newGallery: Array<{
     id: string;
     providerId: string;
@@ -218,16 +219,19 @@ async function main() {
     createdAt: string;
   }> = [];
 
+  const usedWorkPerCategory: Record<string, number> = {};
+
   for (const provider of providers) {
     const catSlug = slugByProvider.get(provider.id) ?? "handyman";
-    const pool = workList(catSlug);
+    const work = workList(catSlug);
     const seed = hashString(provider.slug || provider.id);
 
-    // Square profile image for the provider card
-    provider.image = W + pool[seed % pool.length] + SQ;
+    // Square profile image: service-matched work shot from the category.
+    const workIndex = usedWorkPerCategory[catSlug] ?? seed % work.length;
+    usedWorkPerCategory[catSlug] = (workIndex + 1) % work.length;
+    provider.image = W + work[workIndex] + SQ;
 
-    // Landscape gallery shots (work-first, then portraits)
-    const work = WORK[catSlug] ?? DEFAULT_WORK;
+    // Landscape gallery shots from the same category.
     const galleryIds = [
       work[seed % work.length],
       work[(seed + 1) % work.length],
@@ -249,7 +253,6 @@ async function main() {
     });
   }
 
-  // 4. Update the database
   console.log("Updating database…");
   for (const provider of providers) {
     await prisma.provider.update({
@@ -263,7 +266,6 @@ async function main() {
     `  ✓ ${providers.length} providers updated, ${newGallery.length} gallery images`,
   );
 
-  // 5. Rewrite the seed JSON files so `pnpm seed` stays consistent
   writeFileSync(providersPath, JSON.stringify(providers, null, 2));
   writeFileSync(galleryPath, JSON.stringify(newGallery, null, 2));
   console.log("  ✓ seed/providers.json and seed/gallery-images.json rewritten");
