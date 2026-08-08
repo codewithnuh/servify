@@ -1,64 +1,6 @@
+import Link from "next/link";
 import { getFeaturedProviders } from "@/app/actions/providers";
 import ProviderCard from "./ProviderCard";
-
-const providers = [
-  {
-    id: 1,
-    name: "Sarah Mitchell",
-    role: "Certified Home Cleaner",
-    rating: 4.9,
-    reviews: 234,
-    price: "$45/hr",
-    image:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop",
-    category: "Cleaning",
-    location: "New York, NY",
-    verified: true,
-    featured: true,
-  },
-  {
-    id: 2,
-    name: "James Rodriguez",
-    role: "Master Plumber",
-    rating: 4.8,
-    reviews: 189,
-    price: "$65/hr",
-    image:
-      "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=300&fit=crop",
-    category: "Plumbing",
-    location: "Brooklyn, NY",
-    verified: true,
-    featured: true,
-  },
-  {
-    id: 3,
-    name: "Emily Chen",
-    role: "Licensed Electrician",
-    rating: 4.9,
-    reviews: 312,
-    price: "$70/hr",
-    image:
-      "https://images.unsplash.com/photo-1624397640146-203b87b8d7c8?w=400&h=300&fit=crop",
-    category: "Electrical",
-    location: "Los Angeles, CA",
-    verified: true,
-    featured: false,
-  },
-  {
-    id: 4,
-    name: "Michael Torres",
-    role: "Interior Painting Pro",
-    rating: 4.7,
-    reviews: 156,
-    price: "$50/hr",
-    image:
-      "https://images.unsplash.com/photo-1613823508160-45c41d3be4cc?w=400&h=300&fit=crop",
-    category: "Painting",
-    location: "Chicago, IL",
-    verified: false,
-    featured: false,
-  },
-];
 
 export default async function TopProfessionals() {
   const featuredProviders = await getFeaturedProviders();
@@ -78,8 +20,8 @@ export default async function TopProfessionals() {
               you.
             </p>
           </div>
-          <a
-            href="#"
+          <Link
+            href="/search"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent/80"
           >
             View All Pros
@@ -89,6 +31,7 @@ export default async function TopProfessionals() {
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth={2}
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -96,7 +39,7 @@ export default async function TopProfessionals() {
                 d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
               />
             </svg>
-          </a>
+          </Link>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

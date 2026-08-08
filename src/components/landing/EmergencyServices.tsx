@@ -3,7 +3,7 @@ import Link from "next/link";
 type Stat = {
   label: string;
   value: string;
-  icon: (props: React.SVGProps<SVGSVGElement>) => JSX.Element;
+  icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactElement;
 };
 
 const STATS: Stat[] = [
@@ -107,7 +107,7 @@ export default function EmergencyServices() {
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:justify-center lg:justify-start">
               {/* Direct Phone Line */}
               <a
-                href="tel:5551234567"
+                href="/search?emergency=1"
                 className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-2xl bg-white px-8 py-4 text-base font-bold text-accent shadow-xl transition-all duration-200 hover:bg-white/95 hover:shadow-2xl active:scale-[0.98]"
               >
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/10 text-accent transition-transform group-hover:rotate-12">
@@ -125,12 +125,12 @@ export default function EmergencyServices() {
                     />
                   </svg>
                 </div>
-                <span>Call (555) 123-4567</span>
+                <span>Find Emergency Pros</span>
               </a>
 
               {/* Online Dispatch Form */}
               <Link
-                href="/emergency/request"
+                href="/search?emergency=1"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 hover:border-white/40 active:scale-[0.98]"
               >
                 <span>Request Online</span>

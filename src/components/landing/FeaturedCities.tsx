@@ -1,66 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
+import { db } from "@/server/db";
 
 type City = {
   name: string;
   slug: string;
-  area: string;
-  pros: string;
+  areas: string;
+  pros: number;
   image: string;
 };
 
-const CITIES: City[] = [
-  {
-    name: "New York City",
-    slug: "new-york",
-    area: "Manhattan, Brooklyn, Queens & more",
-    pros: "3,200+ pros",
-    image:
-      "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400&h=250&fit=crop",
-  },
-  {
-    name: "Los Angeles",
-    slug: "los-angeles",
-    area: "Downtown, Hollywood, Santa Monica & more",
-    pros: "2,800+ pros",
-    image:
-      "https://images.unsplash.com/photo-1580655653885-65763b2597d0?w=400&h=250&fit=crop",
-  },
-  {
-    name: "Chicago",
-    slug: "chicago",
-    area: "Loop, Lincoln Park, Wicker Park & more",
-    pros: "2,100+ pros",
-    image:
-      "https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=400&h=250&fit=crop",
-  },
-  {
-    name: "San Francisco",
-    slug: "san-francisco",
-    area: "SOMA, Mission, Marina & more",
-    pros: "1,900+ pros",
-    image:
-      "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&h=250&fit=crop",
-  },
-  {
-    name: "Miami",
-    slug: "miami",
-    area: "South Beach, Brickell, Coconut Grove & more",
-    pros: "1,600+ pros",
-    image:
-      "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?w=400&h=250&fit=crop",
-  },
-  {
-    name: "Seattle",
-    slug: "seattle",
-    area: "Capitol Hill, Ballard, Fremont & more",
-    pros: "1,400+ pros",
-    image:
-      "https://images.unsplash.com/photo-1502175353174-a7a70e73b362?w=400&h=250&fit=crop",
-  },
-];
+const CITY_IMAGES: Record<string, string> = {
+  lahore:
+    "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=400&h=250&fit=crop",
+  karachi:
+    "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=400&h=250&fit=crop",
+  islamabad:
+    "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?w=400&h=250&fit=crop",
+};
 
-export default function FeaturedCities() {
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop";
+
+export default async function FeaturedCities() {
+  const cities: City[] = (
+    await db.city.findMany({
+      orderBy: { name: "asc" },
+      include: {
+        areas: { select: { name: true }, orderBy: { name: "asc" } },
+        _count: { select: { areas: true } },
+      },
+    })
+  ).map((city) => ({
+    name: city.name,
+    slug: city.slug,
+    areas: city.areas.map((a) => a.name).join(", "),
+    pros: city._count.areas,
+    image: CITY_IMAGES[city.slug] ?? FALLBACK_IMAGE,
+  }));
   return (
     <section className="border-y border-border/50 bg-accent/[0.02] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -80,10 +57,10 @@ export default function FeaturedCities() {
 
         {/* City Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CITIES.map((city) => (
+          {cities.map((city) => (
             <Link
               key={city.slug}
-              href={`/cities/${city.slug}`}
+              href={`/search?city=${city.slug}`}
               className="group relative overflow-hidden rounded-2xl border border-border/60 bg-white shadow-xs transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-lg dark:bg-zinc-900/80"
             >
               <div className="relative h-40 overflow-hidden sm:h-44">
@@ -100,14 +77,14 @@ export default function FeaturedCities() {
                   <h3 className="text-lg font-semibold text-white">
                     {city.name}
                   </h3>
-                  <p className="text-xs text-white/80">{city.area}</p>
+                  <p className="text-xs text-white/80">{city.areas}</p>
                 </div>
               </div>
 
               {/* Card Footer */}
               <div className="flex items-center justify-between px-4 py-3.5">
                 <span className="text-sm font-medium text-muted">
-                  {city.pros}
+                  {city.pros.toLocaleString()}{city.pros === 1 ? " area" : " areas"}
                 </span>
 
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
@@ -134,7 +111,7 @@ export default function FeaturedCities() {
         {/* Bottom Callout */}
         <div className="mt-10 text-center">
           <Link
-            href="/cities"
+            href="/search"
             className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
           >
             See All Cities

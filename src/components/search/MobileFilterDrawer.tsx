@@ -2,24 +2,24 @@
 
 import { useEffect } from "react";
 import FilterSidebar from "./FilterSidebar";
-import type { SearchFilters } from "./types";
+import type { SearchParams } from "./types";
+import type { CategoryWithCounts } from "@/app/actions/categories";
+import type { CityWithAreas } from "@/app/actions/locations";
 
 interface MobileFilterDrawerProps {
   open: boolean;
   onClose: () => void;
-  filters: SearchFilters;
-  onChange: (filters: SearchFilters) => void;
-  onReset: () => void;
-  onApply: () => void;
+  current: SearchParams;
+  categories: CategoryWithCounts[];
+  cities: CityWithAreas[];
 }
 
 export default function MobileFilterDrawer({
   open,
   onClose,
-  filters,
-  onChange,
-  onReset,
-  onApply,
+  current,
+  categories,
+  cities,
 }: MobileFilterDrawerProps) {
   useEffect(() => {
     if (open) {
@@ -37,10 +37,7 @@ export default function MobileFilterDrawer({
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
       {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
 
       {/* Drawer */}
       <div className="absolute bottom-0 left-0 right-0 flex max-h-[85vh] flex-col rounded-t-3xl bg-white shadow-2xl">
@@ -49,15 +46,10 @@ export default function MobileFilterDrawer({
         </div>
         <div className="flex-1 overflow-y-auto px-5 pb-6">
           <FilterSidebar
-            filters={filters}
-            onChange={onChange}
-            onReset={onReset}
-            onApply={() => {
-              onApply();
-              onClose();
-            }}
-            isMobile
-            onClose={onClose}
+            current={current}
+            categories={categories}
+            cities={cities}
+            onNavigate={onClose}
           />
         </div>
       </div>

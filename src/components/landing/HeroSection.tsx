@@ -28,8 +28,11 @@ export default function HeroSection({ services, cities }: HeroProps) {
   const [selectedCity, setSelectedCity] = useState<Key | null>(null);
 
   const handleSearch = () => {
-    if (!selectedService || !selectedCity) return;
-    router.push(`/services/${selectedService}?city=${selectedCity}`);
+    const params = new URLSearchParams();
+    if (selectedService) params.set("q", String(selectedService));
+    if (selectedCity) params.set("city", String(selectedCity));
+    const qs = params.toString();
+    router.push(qs ? `/search?${qs}` : "/search");
   };
 
   return (
@@ -206,8 +209,7 @@ export default function HeroSection({ services, cities }: HeroProps) {
               {/* Search CTA */}
               <Button
                 onPress={handleSearch}
-                className="h-12 w-full shrink-0 px-8 font-medium text-white shadow-sm transition-transform duration-150 active:scale-[0.96] sm:w-auto"
-                color="primary"
+                className="h-12 w-full shrink-0 px-8 font-medium shadow-sm transition-transform duration-150 active:scale-[0.96] sm:w-auto"
               >
                 Find Pros
                 <svg
