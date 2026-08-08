@@ -2,42 +2,39 @@ import Link from "next/link";
 
 const footerLinks = {
   Services: [
-    { label: "Home Cleaning", href: "#" },
-    { label: "Plumbing", href: "#" },
-    { label: "Electrical", href: "#" },
-    { label: "Painting", href: "#" },
-    { label: "Moving", href: "#" },
-    { label: "Gardening", href: "#" },
-    { label: "HVAC", href: "#" },
-    { label: "Pest Control", href: "#" },
+    { label: "Home Cleaning", href: "/categories/cleaner" },
+    { label: "Plumbing", href: "/categories/plumber" },
+    { label: "Electrical", href: "/categories/electrician" },
+    { label: "Painting", href: "/categories/painter" },
+    { label: "AC & HVAC", href: "/categories/ac-technician" },
+    { label: "Pest Control", href: "/categories/pest-control" },
+    { label: "Carpentry", href: "/categories/carpenter" },
+    { label: "Auto Repair", href: "/categories/mechanic" },
   ],
-  Company: [
-    { label: "About Us", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Press", href: "#" },
-    { label: "Partners", href: "#" },
+  Browse: [
+    { label: "Find Pros", href: "/search" },
+    { label: "All Categories", href: "/categories" },
+    { label: "Emergency Services", href: "/search?emergency=1" },
+    { label: "Top Rated Pros", href: "/search?sort=rating" },
   ],
-  Support: [
-    { label: "Help Center", href: "#" },
-    { label: "Safety", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Privacy Policy", href: "#" },
-    { label: "Accessibility", href: "#" },
+  Account: [
+    { label: "Log In", href: "/login" },
+    { label: "Sign Up", href: "/signup" },
+    { label: "My Account", href: "/account" },
   ],
 };
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border/60 bg-foreground/[0.03]">
+    <footer className="border-border/60 bg-foreground/[0.03] border-t">
       {/* Newsletter */}
-      <div className="border-b border-border/50">
+      <div className="border-border/50 border-b">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
           <div>
-            <span className="text-sm font-semibold text-foreground">
+            <span className="text-foreground text-sm font-semibold">
               Stay in the loop
             </span>
-            <p className="text-xs text-muted">
+            <p className="text-muted text-xs">
               Get tips, offers, and new service alerts.
             </p>
           </div>
@@ -45,9 +42,9 @@ export default function Footer() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
+              className="border-border text-foreground placeholder:text-muted focus:border-accent focus:ring-accent/20 flex-1 rounded-xl border bg-white px-4 py-2.5 text-sm transition-all outline-none focus:ring-2"
             />
-            <button className="shrink-0 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent/90">
+            <button className="bg-accent hover:bg-accent/90 shrink-0 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all">
               Subscribe
             </button>
           </div>
@@ -60,7 +57,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent">
+              <div className="bg-accent flex h-8 w-8 items-center justify-center rounded-lg">
                 <svg
                   className="h-5 w-5 text-white"
                   fill="none"
@@ -75,11 +72,11 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">
+              <span className="text-foreground text-xl font-bold tracking-tight">
                 Servify
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+            <p className="text-muted mt-4 max-w-xs text-sm leading-relaxed">
               Connecting you with trusted local service professionals. Quality,
               transparency, and convenience — every time.
             </p>
@@ -102,7 +99,7 @@ export default function Footer() {
                 <a
                   key={social.label}
                   href="#"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/60 text-muted transition-colors hover:border-accent/30 hover:text-accent"
+                  className="border-border/60 text-muted hover:border-accent/30 hover:text-accent flex h-9 w-9 items-center justify-center rounded-lg border transition-colors"
                   aria-label={social.label}
                 >
                   <svg
@@ -120,18 +117,18 @@ export default function Footer() {
           {/* Link Columns */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <span className="text-xs font-semibold uppercase tracking-widest text-foreground">
+              <span className="text-foreground text-xs font-semibold tracking-widest uppercase">
                 {title}
               </span>
               <ul className="mt-4 space-y-2.5">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
-                      className="text-sm text-muted transition-colors hover:text-accent"
+                      className="text-muted hover:text-accent text-sm transition-colors"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -141,19 +138,28 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-border/50">
+      <div className="border-border/50 border-t">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center sm:flex-row sm:px-6 lg:px-8">
-          <span className="text-xs text-muted">
+          <span className="text-muted text-xs">
             &copy; {new Date().getFullYear()} Servify. All rights reserved.
           </span>
           <div className="flex gap-4">
-            <a href="#" className="text-xs text-muted transition-colors hover:text-accent">
+            <a
+              href="#"
+              className="text-muted hover:text-accent text-xs transition-colors"
+            >
               Privacy Policy
             </a>
-            <a href="#" className="text-xs text-muted transition-colors hover:text-accent">
+            <a
+              href="#"
+              className="text-muted hover:text-accent text-xs transition-colors"
+            >
               Terms of Service
             </a>
-            <a href="#" className="text-xs text-muted transition-colors hover:text-accent">
+            <a
+              href="#"
+              className="text-muted hover:text-accent text-xs transition-colors"
+            >
               Cookie Policy
             </a>
           </div>

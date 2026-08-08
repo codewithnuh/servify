@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProviderBySlug, getRelatedProviders } from "@/app/actions/providers";
+import {
+  getProviderBySlug,
+  getRelatedProviders,
+} from "@/app/actions/providers";
+import { getSessionUser } from "@/lib/auth/session";
 import ProviderNav from "@/components/provider/ProviderNav";
 import HeroSection from "@/components/provider/HeroSection";
 import AboutSection from "@/components/provider/AboutSection";
@@ -41,10 +45,13 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
     notFound();
   }
 
-  const relatedProviders = await getRelatedProviders(provider);
+  const [relatedProviders, session] = await Promise.all([
+    getRelatedProviders(provider),
+    getSessionUser(),
+  ]);
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <div className="bg-background min-h-screen pb-16">
       <ProviderNav
         providerName={provider.businessName}
         categoryName={provider.category.name}
@@ -58,7 +65,7 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
           <div className="min-w-0 flex-1 space-y-6">
             <AboutSection provider={provider} />
             <ServicesSection provider={provider} />
-            <ReviewsSection provider={provider} />
+            <ReviewsSection provider={provider} initialName={session?.name} />
             <GallerySection provider={provider} />
             <WorkingHoursSection provider={provider} />
             <ContactSection provider={provider} />

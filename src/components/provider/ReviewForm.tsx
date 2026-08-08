@@ -7,25 +7,35 @@ import { createReview, type CreateReviewState } from "@/app/actions/reviews";
 
 const initialState: CreateReviewState = {};
 
-export default function ReviewForm({ providerId }: { providerId: string }) {
-  const [state, formAction, isPending] = useActionState(createReview, initialState);
+export default function ReviewForm({
+  providerId,
+  initialName,
+}: {
+  providerId: string;
+  /** Prefill the reviewer name when a signed-in user is reviewing. */
+  initialName?: string;
+}) {
+  const [state, formAction, isPending] = useActionState(
+    createReview,
+    initialState,
+  );
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
 
   const showError = (field: string) =>
     state.errors?.[field]?.[0] && (
-      <p id={`review-${field}-error`} className="mt-1 text-xs text-danger">
+      <p id={`review-${field}-error`} className="text-danger mt-1 text-xs">
         {state.errors[field]?.[0]}
       </p>
     );
 
   return (
-    <div className="rounded-xl border border-border/60 p-4">
-      <h3 className="text-sm font-semibold text-foreground">Write a review</h3>
+    <div className="border-border/60 rounded-xl border p-4">
+      <h3 className="text-foreground text-sm font-semibold">Write a review</h3>
 
       {state.message && !state.errors && (
         <p
-          className="mt-3 rounded-lg bg-success/10 px-3 py-2 text-xs font-medium text-success"
+          className="bg-success/10 text-success mt-3 rounded-lg px-3 py-2 text-xs font-medium"
           role="status"
         >
           {state.message}
@@ -37,7 +47,7 @@ export default function ReviewForm({ providerId }: { providerId: string }) {
 
         {/* Star rating input */}
         <div>
-          <span className="mb-1.5 block text-xs font-medium text-foreground">
+          <span className="text-foreground mb-1.5 block text-xs font-medium">
             Your rating
           </span>
           <div className="flex items-center gap-1">
@@ -57,7 +67,9 @@ export default function ReviewForm({ providerId }: { providerId: string }) {
                 >
                   <svg
                     className={`h-6 w-6 transition-colors ${
-                      filled ? "fill-amber-400 text-amber-400" : "fill-none text-muted"
+                      filled
+                        ? "fill-amber-400 text-amber-400"
+                        : "text-muted fill-none"
                     }`}
                     viewBox="0 0 20 20"
                     stroke="currentColor"
@@ -69,7 +81,7 @@ export default function ReviewForm({ providerId }: { providerId: string }) {
                 </button>
               );
             })}
-            <span className="ms-1 text-xs text-muted">
+            <span className="text-muted ms-1 text-xs">
               {rating ? `${rating}/5` : "Tap to rate"}
             </span>
           </div>
@@ -79,7 +91,10 @@ export default function ReviewForm({ providerId }: { providerId: string }) {
 
         {/* Name */}
         <div>
-          <label htmlFor="review-name" className="mb-1.5 block text-xs font-medium text-foreground">
+          <label
+            htmlFor="review-name"
+            className="text-foreground mb-1.5 block text-xs font-medium"
+          >
             Your name
           </label>
           <input
@@ -87,16 +102,22 @@ export default function ReviewForm({ providerId }: { providerId: string }) {
             name="userName"
             type="text"
             placeholder="e.g. Ahmed Khan"
+            defaultValue={initialName}
             aria-invalid={!!state.errors?.userName}
-            aria-describedby={state.errors?.userName ? "review-userName-error" : undefined}
-            className="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
+            aria-describedby={
+              state.errors?.userName ? "review-userName-error" : undefined
+            }
+            className="border-border text-foreground placeholder:text-muted focus:border-accent focus:ring-accent/20 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm transition-all outline-none focus:ring-2"
           />
           {showError("userName")}
         </div>
 
         {/* Comment */}
         <div>
-          <label htmlFor="review-comment" className="mb-1.5 block text-xs font-medium text-foreground">
+          <label
+            htmlFor="review-comment"
+            className="text-foreground mb-1.5 block text-xs font-medium"
+          >
             Your experience
           </label>
           <textarea
@@ -105,17 +126,25 @@ export default function ReviewForm({ providerId }: { providerId: string }) {
             rows={3}
             placeholder="What was the quality of the work like?"
             aria-invalid={!!state.errors?.comment}
-            aria-describedby={state.errors?.comment ? "review-comment-error" : undefined}
-            className="w-full resize-none rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
+            aria-describedby={
+              state.errors?.comment ? "review-comment-error" : undefined
+            }
+            className="border-border text-foreground placeholder:text-muted focus:border-accent focus:ring-accent/20 w-full resize-none rounded-xl border bg-white px-3.5 py-2.5 text-sm transition-all outline-none focus:ring-2"
           />
           {showError("comment")}
         </div>
 
         {state.message && !state.errors && (
-          <p className="text-xs text-muted">{state.message}</p>
+          <p className="text-muted text-xs">{state.message}</p>
         )}
 
-        <Button type="submit" variant="primary" size="sm" isDisabled={rating === 0} isPending={isPending}>
+        <Button
+          type="submit"
+          variant="primary"
+          size="sm"
+          isDisabled={rating === 0}
+          isPending={isPending}
+        >
           {isPending ? "Submitting..." : "Submit Review"}
         </Button>
       </form>

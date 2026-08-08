@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/server/db";
+import { getSessionUser } from "@/lib/auth/session";
 
 const createReviewSchema = z.object({
   providerId: z.string().min(1),
@@ -31,11 +32,18 @@ export async function createReview(
   }
 
   const { providerId, userName, rating, comment } = parsed.data;
+  const session = await getSessionUser();
 
   // Keep review list and the provider's aggregate rating in sync
   const result = await db.$transaction(async (tx) => {
     const review = await tx.review.create({
-      data: { providerId, userName, rating, comment },
+      data: {
+        providerId,
+        userId: session?.id ?? null,
+        userName,
+        rating,
+        comment,
+      },
     });
 
     const aggregate = await tx.review.aggregate({

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/server/db";
+import { getSessionUser } from "@/lib/auth/session";
 
 const createBookingSchema = z.object({
   providerId: z.string().min(1),
@@ -41,7 +42,10 @@ export async function createBooking(
   const data = parsed.data;
   const scheduledAt = new Date(data.scheduledAt);
 
-  if (Number.isNaN(scheduledAt.getTime()) || scheduledAt.getTime() <= Date.now()) {
+  if (
+    Number.isNaN(scheduledAt.getTime()) ||
+    scheduledAt.getTime() <= Date.now()
+  ) {
     return {
       errors: { scheduledAt: ["Pick a future date and time"] },
       message: "Please fix the highlighted fields.",
@@ -58,9 +62,12 @@ export async function createBooking(
     return { message: "This professional is no longer available." };
   }
 
+  const session = await getSessionUser();
+
   const booking = await db.booking.create({
     data: {
       providerId: data.providerId,
+      userId: session?.id ?? null,
       userName: data.userName,
       userPhone: data.userPhone,
       serviceName: data.serviceName,
