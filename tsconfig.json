@@ -48,6 +48,8 @@
   ],
   "exclude": [
     "node_modules",
-    "generated"
+    "generated",
+    "prisma/seed.ts",
+    "prisma/seed-images.ts"
   ]
 }
