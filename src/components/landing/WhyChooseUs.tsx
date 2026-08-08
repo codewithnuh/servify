@@ -1,4 +1,12 @@
-const benefits = [
+import type { ReactNode } from "react";
+
+type Benefit = {
+  title: string;
+  desc: string;
+  icon: ReactNode;
+};
+
+const BENEFITS: Benefit[] = [
   {
     title: "Verified Professionals",
     desc: "Every pro is vetted, background-checked, and verified before joining our platform.",
@@ -41,46 +49,29 @@ export default function WhyChooseUs() {
   return (
     <section className="border-y border-border/50 bg-accent/[0.02] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Stats Bar */}
-        <div className="mb-16 grid grid-cols-2 gap-6 rounded-2xl border border-border/60 bg-white p-6 sm:p-8 lg:grid-cols-4">
-          {[
-            { value: "50K+", label: "Happy Customers" },
-            { value: "10K+", label: "Certified Pros" },
-            { value: "150+", label: "Cities Covered" },
-            { value: "4.8", label: "Average Rating" },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <span className="block text-3xl font-bold text-foreground sm:text-4xl">
-                {stat.value}
-              </span>
-              <span className="mt-1 block text-xs text-muted sm:text-sm">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
 
-        {/* Why Choose Us */}
+        {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent">
+          <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
             Why Servify
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Built for trust and convenience
           </h2>
-          <p className="mt-3 text-muted">
+          <p className="mt-3 text-base text-muted sm:text-lg">
             We make finding reliable local professionals effortless, so you can
             focus on what matters.
           </p>
         </div>
 
+        {/* Benefits Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit) => (
+          {BENEFITS.map((benefit) => (
             <div
               key={benefit.title}
-              className="rounded-xl border border-border/60 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-accent/20 hover:shadow-md"
+              className="group rounded-xl border border-border/60 bg-white p-6 shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-md dark:bg-zinc-900/80"
             >
-              <div className="mb-4 inline-flex rounded-lg bg-accent/10 p-2.5 text-accent">
+              <div className="mb-4 inline-flex rounded-lg bg-accent/10 p-2.5 text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
                 {benefit.icon}
               </div>
               <h3 className="font-semibold text-foreground">{benefit.title}</h3>
@@ -90,6 +81,7 @@ export default function WhyChooseUs() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

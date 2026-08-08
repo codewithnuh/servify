@@ -63,9 +63,10 @@ export default function ProviderCard({
             <div className="absolute inset-0 animate-pulse bg-default" />
           )}
           <Image
-            src={provider.image}
+            src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&w=1200&q=80"
             alt={provider.businessName}
-            fill
+            width={208}
+            height={208}
             className={`object-cover transition-all duration-500 group-hover:scale-105 ${
               imgLoaded ? "opacity-100" : "opacity-0"
             }`}

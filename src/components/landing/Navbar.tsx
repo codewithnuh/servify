@@ -7,12 +7,12 @@ import { Button, Dropdown, Label } from "@heroui/react";
 import type { Category } from "@prisma/client";
 
 const services = [
-  { label: "Home Cleaning", href: "#" },
-  { label: "Plumbing", href: "#" },
-  { label: "Electrical", href: "#" },
-  { label: "Painting", href: "#" },
-  { label: "Moving", href: "#" },
-  { label: "Gardening", href: "#" },
+  { label: "Home Cleaning", href: "/services/cleaning" },
+  { label: "Plumbing", href: "/services/plumbing" },
+  { label: "Electrical", href: "/services/electrical" },
+  { label: "Painting", href: "/services/painting" },
+  { label: "Moving", href: "/services/moving" },
+  { label: "Gardening", href: "/services/gardening" },
 ];
 
 const cities = [
@@ -23,30 +23,33 @@ const cities = [
   "Miami",
   "Seattle",
 ];
-type NavBarProps={
+
+type NavBarProps = {
   categories: Category[];
-}
-export default function Navbar({categories}:NavBarProps) {
+};
+
+export default function Navbar({ categories }: NavBarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState<Selection>(new Set(["New York"]));
   const [selectedService, setSelectedService] = useState<Selection>(new Set(["Plumbing"]));
-  const [selectedCategory, setSelectedCategory] = useState<Selection>(new Set(categories[0]?.name));
-  // Convert Selection Set to a plain string for rendering
+
   const currentCity = Array.from(selectedCity)[0]?.toString() || "Select Location";
   const currentService = Array.from(selectedService)[0]?.toString() || "Select Service";
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-dotted border-border/90 bg-white/50 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-md dark:bg-zinc-950/80">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent">
+
+        {/* Brand Logo */}
+        <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white shadow-xs">
             <svg
-              className="h-5 w-5 text-white"
+              className="h-5 w-5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth={2}
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -60,21 +63,22 @@ export default function Navbar({categories}:NavBarProps) {
           </span>
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-8 md:flex">
-          {/* Services Dropdown */}
+          {/* Services HeroUI Dropdown */}
           <Dropdown>
             <Button
               variant="tertiary"
-              className="flex items-center gap-1 p-0 bg-transparent text-sm font-normal text-muted hover:text-foreground"
+              className="flex items-center gap-1.5 p-0 bg-transparent text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
-             {currentService}
+              {currentService}
               <svg
-                className="h-3 w-3"
+                className="h-3.5 w-3.5"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 strokeWidth={2}
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -83,7 +87,7 @@ export default function Navbar({categories}:NavBarProps) {
                 />
               </svg>
             </Button>
-            <Dropdown.Popover className="min-w-50">
+            <Dropdown.Popover className="min-w-48">
               <Dropdown.Menu
                 selectionMode="single"
                 selectedKeys={selectedService}
@@ -93,7 +97,6 @@ export default function Navbar({categories}:NavBarProps) {
                   <Dropdown.Item
                     key={service.label}
                     id={service.label}
-
                     textValue={service.label}
                     href={service.href}
                   >
@@ -104,47 +107,45 @@ export default function Navbar({categories}:NavBarProps) {
             </Dropdown.Popover>
           </Dropdown>
 
-          <a
-            href="#"
-            className="text-sm text-muted transition-colors hover:text-foreground"
+          <Link
+            href="/how-it-works"
+            className="text-sm font-medium text-muted transition-colors hover:text-foreground"
           >
             How It Works
-          </a>
-          <a
-            href="#"
-            className="text-sm text-muted transition-colors hover:text-foreground"
+          </Link>
+          <Link
+            href="/about"
+            className="text-sm font-medium text-muted transition-colors hover:text-foreground"
           >
             About
-          </a>
+          </Link>
         </nav>
 
         {/* Desktop Auth Buttons */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" as={Link} href="/login">
             Log In
           </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            className="h-8 shrink-0 bg-linear-to-b from-blue-500 to-blue-700 px-4 text-base font-medium text-white shadow-inner ring-4 ring-blue-600 outline-2 outline-white/40 transition-all hover:brightness-125"
-          >
+          <Button variant="primary" size="sm" as={Link} href="/signup">
             Sign Up
           </Button>
         </div>
 
-        {/* Mobile Toggle */}
+        {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex items-center justify-center md:hidden"
-          aria-label="Toggle menu"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-accent/10 md:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? (
             <svg
-              className="h-6 w-6 text-foreground"
+              className="h-6 w-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth={2}
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -154,11 +155,12 @@ export default function Navbar({categories}:NavBarProps) {
             </svg>
           ) : (
             <svg
-              className="h-6 w-6 text-foreground"
+              className="h-6 w-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth={2}
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -170,15 +172,17 @@ export default function Navbar({categories}:NavBarProps) {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-border bg-white px-4 pb-6 pt-4 md:hidden">
+        <div className="border-t border-border bg-background px-4 pb-6 pt-4 shadow-lg md:hidden">
           <nav className="flex flex-col gap-2">
-            <div className="mb-2">
-              <span className="mb-1 block text-xs font-medium uppercase tracking-wider text-muted">
+
+            {/* Mobile Location Selector */}
+            <div className="mb-3">
+              <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted">
                 Location
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {cities.map((city) => (
                   <button
                     key={city}
@@ -186,7 +190,7 @@ export default function Navbar({categories}:NavBarProps) {
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       city === currentCity
                         ? "bg-accent text-white"
-                        : "bg-default text-muted"
+                        : "bg-muted/10 text-muted hover:bg-muted/20"
                     }`}
                   >
                     {city}
@@ -194,33 +198,44 @@ export default function Navbar({categories}:NavBarProps) {
                 ))}
               </div>
             </div>
+
+            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted">
+              Services
+            </span>
             {services.map((s) => (
-              <a
+              <Link
                 key={s.label}
                 href={s.href}
-                className="rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-default"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/10"
+                onClick={() => setMobileOpen(false)}
               >
                 {s.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#"
-              className="rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-default"
+
+            <hr className="my-2 border-border/60" />
+
+            <Link
+              href="/how-it-works"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/10"
+              onClick={() => setMobileOpen(false)}
             >
               How It Works
-            </a>
-            <a
-              href="#"
-              className="rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-default"
+            </Link>
+            <Link
+              href="/about"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/10"
+              onClick={() => setMobileOpen(false)}
             >
               About
-            </a>
+            </Link>
           </nav>
-          <div className="mt-4 flex flex-col gap-2">
-            <Button variant="ghost" fullWidth>
+
+          <div className="mt-6 flex flex-col gap-2.5">
+            <Button variant="ghost" fullWidth as={Link} href="/login">
               Log In
             </Button>
-            <Button variant="primary" fullWidth>
+            <Button variant="primary" fullWidth as={Link} href="/signup">
               Sign Up
             </Button>
           </div>

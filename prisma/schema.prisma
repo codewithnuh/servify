@@ -116,7 +116,6 @@ model Provider {
 
   price       Int
   pricingType PricingType @default(flat)
-
   rating        Float  @default(0)
   reviewCount   Int    @default(0)
   completedJobs Int    @default(0)

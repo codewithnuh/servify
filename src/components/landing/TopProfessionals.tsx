@@ -1,3 +1,4 @@
+import { getFeaturedProviders } from "@/app/actions/providers";
 import ProviderCard from "./ProviderCard";
 
 const providers = [
@@ -59,7 +60,8 @@ const providers = [
   },
 ];
 
-export default function TopProfessionals() {
+export default async function TopProfessionals() {
+  const featuredProviders = await getFeaturedProviders();
   return (
     <section className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -98,7 +100,7 @@ export default function TopProfessionals() {
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {providers.map((provider) => (
+          {featuredProviders.map((provider) => (
             <ProviderCard key={provider.id} provider={provider} />
           ))}
         </div>
